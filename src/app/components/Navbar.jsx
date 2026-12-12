@@ -187,7 +187,7 @@ export default function Navbar() {
                     
 
                     <Link
-                      href="/profile"
+                      href="/dashboard/profile-settings"
                       onClick={() => setProfileOpen(false)}
                       className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 transition hover:bg-orange-50"
                     >
@@ -268,7 +268,7 @@ export default function Navbar() {
                 </Link>
 
                 <Link
-                  href="/profile"
+                  href="/dashboard/profile-settings"
                   onClick={closeMobileMenu}
                   className="block rounded-lg px-3 py-2.5 text-sm font-medium text-gray-700 hover:bg-orange-50"
                 >
