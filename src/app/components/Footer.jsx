@@ -4,9 +4,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Pizza, ArrowUpRight } from "lucide-react";
+import { useEffect, useState } from "react";
 
 export default function Footer() {
   const pathname = usePathname();
+
+  const [currentYear, setCurrentYear] = useState(2026);
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear());
+  }, []);
 
   // Dashboard has its own separate layout
   if (
@@ -43,19 +50,31 @@ export default function Footer() {
           <h3 className="font-bold text-white">Explore</h3>
 
           <div className="mt-5 space-y-3 text-sm text-orange-100/70">
-            <Link href="/" className="block transition hover:text-orange-400">
+            <Link
+              href="/"
+              className="block transition hover:text-orange-400"
+            >
               Home
             </Link>
 
-            <Link href="/menu" className="block transition hover:text-orange-400">
+            <Link
+              href="/menu"
+              className="block transition hover:text-orange-400"
+            >
               Browse Menu
             </Link>
 
-            <Link href="/sign-in" className="block transition hover:text-orange-400">
+            <Link
+              href="/sign-in"
+              className="block transition hover:text-orange-400"
+            >
               Sign In
             </Link>
 
-            <Link href="/sign-up" className="block transition hover:text-orange-400">
+            <Link
+              href="/sign-up"
+              className="block transition hover:text-orange-400"
+            >
               Create Account
             </Link>
           </div>
@@ -82,10 +101,11 @@ export default function Footer() {
         </div>
       </div>
 
+      {/* Copyright */}
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-5 text-xs text-orange-100/50 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
           <p>
-            © {new Date().getFullYear()} PizzaHub. All rights reserved.
+            © {currentYear} PizzaHub. All rights reserved.
           </p>
 
           <p>Made for pizza lovers.</p>
