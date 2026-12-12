@@ -5,6 +5,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { authClient } from "@/app/lib/auth-client";
 
+const getSafeCallbackURL = () => {
+  const requestedURL = new URLSearchParams(window.location.search).get(
+    "callbackURL",
+  );
+
+  if (!requestedURL) return null;
+
+  try {
+    const callback = new URL(requestedURL, window.location.origin);
+
+    // Allow only same-origin redirects
+    if (callback.origin !== window.location.origin) {
+      return null;
+    }
+
+    return `${callback.pathname}${callback.search}${callback.hash}`;
+  } catch {
+    return null;
+  }
+};
+
 export default function SignInPage() {
   const router = useRouter();
 
@@ -27,6 +48,8 @@ export default function SignInPage() {
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
+    const callbackURL = getSafeCallbackURL() || "/dashboard";
     setError("");
     setLoading(true);
 
@@ -35,7 +58,7 @@ export default function SignInPage() {
         email: formData.email.trim(),
         password: formData.password,
         rememberMe: true,
-        callbackURL: "/",
+        callbackURL,
       });
 
       if (authError) {
@@ -43,7 +66,7 @@ export default function SignInPage() {
         return;
       }
 
-      router.push("/");
+      router.replace(callbackURL);
       router.refresh();
     } catch (err) {
       setError(err.message || "Something went wrong. Please try again.");
@@ -54,11 +77,12 @@ export default function SignInPage() {
 
   const handleGoogleSignIn = async () => {
     setError("");
+    const callbackURL = getSafeCallbackURL() || "/dashboard";
 
     try {
       const { error: authError } = await authClient.signIn.social({
         provider: "google",
-        callbackURL: "/",
+        callbackURL,
       });
 
       if (authError) {
