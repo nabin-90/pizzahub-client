@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -19,8 +18,7 @@ import {
 
 import { authClient } from "@/app/lib/auth-client";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const FALLBACK_IMAGE =
   "https://images.unsplash.com/photo-1513104890138-7c749659a591?w=900&q=85";
@@ -48,16 +46,14 @@ function MenuCard({ item, index, onViewDetails, sessionPending }) {
   const image = item.images?.[0] || FALLBACK_IMAGE;
 
   const vendorName =
-    item.vendor?.businessName ||
-    item.vendor?.name ||
-    "Local restaurant";
+    item.vendor?.businessName || item.vendor?.name || "Local restaurant";
 
   return (
     <motion.article
       initial={{ opacity: 0, y: 24 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
-      transition={{ duration: 0.4, delay: index % 3 * 0.06 }}
+      transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
       className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-100/70"
     >
       {/* Image */}
@@ -147,8 +143,7 @@ function MenuSkeleton() {
 export default function BrowseMenuPage() {
   const router = useRouter();
 
-  const { data: session, isPending: sessionPending } =
-    authClient.useSession();
+  const { data: session, isPending: sessionPending } = authClient.useSession();
 
   const [items, setItems] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -177,10 +172,7 @@ export default function BrowseMenuPage() {
     const params = new URLSearchParams(window.location.search);
     const categoryFromUrl = params.get("category");
 
-    if (
-      categoryFromUrl &&
-      categories.includes(categoryFromUrl)
-    ) {
+    if (categoryFromUrl && categories.includes(categoryFromUrl)) {
       setCategory(categoryFromUrl);
     }
   }, []);
@@ -235,25 +227,18 @@ export default function BrowseMenuPage() {
           params.set("location", debouncedLocation);
         }
 
-        const response = await fetch(
-          `${API_URL}/menu?${params.toString()}`,
-          {
-            cache: "no-store",
-            signal: controller.signal,
-          }
-        );
+        const response = await fetch(`${API_URL}/menu?${params.toString()}`, {
+          cache: "no-store",
+          signal: controller.signal,
+        });
 
         const result = await response.json();
 
         if (!response.ok || !result.success) {
-          throw new Error(
-            result.message || "Failed to load menu items."
-          );
+          throw new Error(result.message || "Failed to load menu items.");
         }
 
-        setItems(
-          Array.isArray(result.items) ? result.items : []
-        );
+        setItems(Array.isArray(result.items) ? result.items : []);
 
         setPagination(
           result.pagination || {
@@ -261,14 +246,12 @@ export default function BrowseMenuPage() {
             totalItems: 0,
             totalPages: 0,
             limit: 12,
-          }
+          },
         );
       } catch (err) {
         if (err.name !== "AbortError") {
           console.error("Menu loading error:", err);
-          setError(
-            err.message || "Unable to load menu items."
-          );
+          setError(err.message || "Unable to load menu items.");
         }
       } finally {
         if (!controller.signal.aborted) {
@@ -280,21 +263,17 @@ export default function BrowseMenuPage() {
     loadMenuItems();
 
     return () => controller.abort();
-  }, [
-    page,
-    sort,
-    category,
-    debouncedSearch,
-    debouncedLocation,
-    retry,
-  ]);
+  }, [page, sort, category, debouncedSearch, debouncedLocation, retry]);
 
   // Open details only for logged-in users
   const handleViewDetails = (itemId) => {
     if (sessionPending) return;
 
     if (!session?.user) {
-      router.push("/sign-in");
+      const callbackURL = `/menu/${itemId}`;
+
+      router.push(`/sign-in?callbackURL=${encodeURIComponent(callbackURL)}`);
+
       return;
     }
 
@@ -310,10 +289,7 @@ export default function BrowseMenuPage() {
   };
 
   const hasFilters =
-    search.trim() ||
-    category ||
-    location.trim() ||
-    sort !== "newest";
+    search.trim() || category || location.trim() || sort !== "newest";
 
   return (
     <main className="min-h-screen bg-[#fffaf4]">
@@ -332,9 +308,8 @@ export default function BrowseMenuPage() {
             </h1>
 
             <p className="mt-4 leading-8 text-gray-600">
-              Find your favorite pizzas from local restaurants.
-              Search by name, explore categories, and discover
-              delicious options around you.
+              Find your favorite pizzas from local restaurants. Search by name,
+              explore categories, and discover delicious options around you.
             </p>
           </div>
         </div>
@@ -347,9 +322,7 @@ export default function BrowseMenuPage() {
           <div className="mb-5 flex items-center gap-2">
             <SlidersHorizontal className="h-5 w-5 text-red-600" />
 
-            <h2 className="font-bold text-gray-900">
-              Find Your Perfect Pizza
-            </h2>
+            <h2 className="font-bold text-gray-900">Find Your Perfect Pizza</h2>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -522,8 +495,8 @@ export default function BrowseMenuPage() {
             </h3>
 
             <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-gray-500">
-              We could not find any menu items matching your filters.
-              Try another search or clear your filters.
+              We could not find any menu items matching your filters. Try
+              another search or clear your filters.
             </p>
 
             {hasFilters && (
