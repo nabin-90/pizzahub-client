@@ -38,6 +38,7 @@ export const auth = betterAuth({
   },
 
   user: {
+    modelName: "users",
     additionalFields: {
       role: {
         type: ["customer", "vendor"],
