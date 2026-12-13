@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
@@ -18,8 +17,7 @@ import {
 import { toast, Toaster } from "react-hot-toast";
 import { getTokenFromClient } from "@/app/lib/getTokenFromClient";
 
-const API_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const statusStyles = {
   pending: "bg-amber-100 text-amber-700",
@@ -82,9 +80,7 @@ export default function CustomerOrdersPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || "Failed to load customer orders."
-        );
+        throw new Error(data.message || "Failed to load customer orders.");
       }
 
       setOrders(Array.isArray(data.orders) ? data.orders : []);
@@ -122,15 +118,13 @@ export default function CustomerOrdersPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ status }),
-        }
+        },
       );
 
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          data.message || `Failed to ${status} order.`
-        );
+        throw new Error(data.message || `Failed to ${status} order.`);
       }
 
       toast.success(data.message || `Order ${status} successfully.`);
@@ -190,10 +184,7 @@ export default function CustomerOrdersPage() {
           disabled={loading || refreshing || Boolean(processingOrderId)}
           className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
         >
-          <RefreshCw
-            size={16}
-            className={refreshing ? "animate-spin" : ""}
-          />
+          <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
           Refresh Orders
         </button>
       </div>
@@ -257,8 +248,8 @@ export default function CustomerOrdersPage() {
             </h2>
 
             <p className="mt-1 text-sm leading-6 text-gray-600">
-              You can accept or reject only Pending orders. Once an
-              order is processed, its status cannot be changed.
+              You can accept or reject only Pending orders. Once an order is
+              processed, its status cannot be changed.
             </p>
           </div>
         </div>
@@ -279,9 +270,7 @@ export default function CustomerOrdersPage() {
             {item.label}
 
             {!loading && (
-              <span className="ml-2 opacity-80">
-                {counts[item.value]}
-              </span>
+              <span className="ml-2 opacity-80">{counts[item.value]}</span>
             )}
           </button>
         ))}
@@ -317,10 +306,7 @@ export default function CustomerOrdersPage() {
       {/* Empty state */}
       {!loading && !error && filteredOrders.length === 0 && (
         <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-          <ClipboardList
-            size={38}
-            className="mx-auto mb-4 text-orange-500"
-          />
+          <ClipboardList size={38} className="mx-auto mb-4 text-orange-500" />
 
           <h2 className="text-lg font-bold text-[#2b1c16]">
             {orders.length === 0
@@ -346,11 +332,9 @@ export default function CustomerOrdersPage() {
             const item = order.item;
             const customer = order.customer;
 
-            const imageUrl =
-              item?.images?.[0] || item?.image || "";
+            const imageUrl = item?.images?.[0] || item?.image || "";
 
-            const isProcessing =
-              processingOrderId === order._id;
+            const isProcessing = processingOrderId === order._id;
 
             return (
               <article
@@ -421,9 +405,7 @@ export default function CustomerOrdersPage() {
                     )}
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-gray-400">
-                        Ordered Item
-                      </p>
+                      <p className="text-xs text-gray-400">Ordered Item</p>
 
                       <h3 className="mt-1 font-bold text-[#2b1c16]">
                         {item?.itemName || "Item unavailable"}
@@ -488,25 +470,20 @@ export default function CustomerOrdersPage() {
                     </p>
                   </div>
 
-                  {/* Accept / Reject */}
+                  {/* Accept / Reject / Order Status Message */}
                   {status === "pending" ? (
                     <div className="grid grid-cols-2 gap-3 border-t border-gray-100 pt-4">
                       <button
-                        onClick={() =>
-                          handleOrderAction(order, "accepted")
-                        }
+                        onClick={() => handleOrderAction(order, "accepted")}
                         disabled={Boolean(processingOrderId)}
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <CheckCircle2 size={17} />
-
                         {isProcessing ? "Processing..." : "Accept Order"}
                       </button>
 
                       <button
-                        onClick={() =>
-                          handleOrderAction(order, "rejected")
-                        }
+                        onClick={() => handleOrderAction(order, "rejected")}
                         disabled={Boolean(processingOrderId)}
                         className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
                       >
@@ -515,8 +492,24 @@ export default function CustomerOrdersPage() {
                       </button>
                     </div>
                   ) : (
-                    <div className="rounded-xl border border-gray-100 bg-gray-50 p-3 text-center text-sm font-medium text-gray-500">
-                      This order has already been processed.
+                    <div
+                      className={`rounded-xl border p-3 text-center text-sm font-medium ${
+                        status === "cancelled"
+                          ? "border-orange-100 bg-orange-50 text-orange-700"
+                          : status === "accepted"
+                            ? "border-green-100 bg-green-50 text-green-700"
+                            : status === "rejected"
+                              ? "border-red-100 bg-red-50 text-red-700"
+                              : "border-gray-100 bg-gray-50 text-gray-500"
+                      }`}
+                    >
+                      {status === "cancelled"
+                        ? "This order was cancelled by the customer."
+                        : status === "accepted"
+                          ? "You have accepted this order."
+                          : status === "rejected"
+                            ? "You have rejected this order."
+                            : "This order has already been processed."}
                     </div>
                   )}
                 </div>
