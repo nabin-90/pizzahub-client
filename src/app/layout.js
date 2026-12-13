@@ -3,7 +3,7 @@ import "./globals.css";
 
 import ConditionalNavbar from "./components/ConditionalNavbar";
 import Footer from "./components/Footer";
-
+import { Suspense } from "react";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,9 +27,15 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
-        <ConditionalNavbar />
+        <Suspense fallback={null}>
+          <ConditionalNavbar />
+        </Suspense>
+
         {children}
-        <Footer />
+
+        <Suspense fallback={null}>
+          <Footer />
+        </Suspense>
       </body>
     </html>
   );

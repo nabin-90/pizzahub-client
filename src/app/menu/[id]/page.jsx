@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import toast, { Toaster } from "react-hot-toast";
@@ -23,6 +23,7 @@ import {
 
 import { authClient } from "@/app/lib/auth-client";
 import { getTokenFromClient } from "@/app/lib/getTokenFromClient";
+
 
 const API_URL =
   process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
@@ -50,7 +51,7 @@ const getTodayDate = () => {
   return date.toISOString().slice(0, 10);
 };
 
-export default function MenuDetailsPage() {
+function MenuDetailsContent() {
   const { id } = useParams();
   const router = useRouter();
 
@@ -637,5 +638,21 @@ export default function MenuDetailsPage() {
         </div>
       </div>
     </main>
+  );
+}
+
+export default function MenuDetailsPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="flex min-h-[70vh] items-center justify-center bg-[#fffaf4]">
+          <p className="text-sm font-medium text-gray-600">
+            Loading pizza details...
+          </p>
+        </main>
+      }
+    >
+      <MenuDetailsContent />
+    </Suspense>
   );
 }
