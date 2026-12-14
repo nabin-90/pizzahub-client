@@ -54,10 +54,10 @@ function MenuCard({ item, index, onViewDetails, sessionPending }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.1 }}
       transition={{ duration: 0.4, delay: (index % 3) * 0.06 }}
-      className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-100/70"
+      className="group overflow-hidden rounded-xl border border-latte bg-parchment shadow-sm transition hover:-translate-y-1 hover:border-tomato-line hover:shadow-xl hover:shadow-tomato-mist/60"
     >
       {/* Image */}
-      <div className="relative h-56 overflow-hidden bg-orange-50">
+      <div className="relative aspect-[4/3] overflow-hidden bg-burnt-soft">
         <img
           src={image}
           alt={item.itemName || "Pizza"}
@@ -70,34 +70,34 @@ function MenuCard({ item, index, onViewDetails, sessionPending }) {
         />
 
         {item.vendor?.subscriptionPlan === "premium" && (
-          <span className="absolute left-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-amber-950 shadow">
+          <span className="absolute left-4 top-4 rounded-full bg-saffron px-3 py-1 text-xs font-bold text-espresso shadow">
             Premium Vendor
           </span>
         )}
 
-        <span className="absolute bottom-4 right-4 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-red-600 shadow">
+        <span className="absolute bottom-4 right-4 rounded-md bg-espresso px-3 py-1.5 text-sm font-bold text-cream shadow">
           {formatPrice(item.price)}
         </span>
       </div>
 
       {/* Information */}
       <div className="p-5">
-        <p className="text-xs font-bold uppercase tracking-wide text-red-600">
+        <p className="text-xs font-bold uppercase tracking-wide text-tomato">
           {item.category || "Pizza"}
         </p>
 
-        <h2 className="mt-2 line-clamp-1 text-xl font-bold text-gray-900">
+        <h2 className="mt-2 line-clamp-1 font-display text-[1.4rem] font-bold leading-snug text-espresso">
           {item.itemName || "Delicious Pizza"}
         </h2>
 
-        <div className="mt-4 space-y-2 text-sm text-gray-500">
+        <div className="mt-4 space-y-2 text-sm text-muted">
           <p className="flex items-center gap-2">
-            <Store className="h-4 w-4 shrink-0 text-orange-500" />
+            <Store className="h-4 w-4 shrink-0 text-burnt" />
             <span className="truncate">{vendorName}</span>
           </p>
 
           <p className="flex items-center gap-2">
-            <MapPin className="h-4 w-4 shrink-0 text-orange-500" />
+            <MapPin className="h-4 w-4 shrink-0 text-burnt" />
             <span className="truncate">
               {item.location || "Location not provided"}
             </span>
@@ -108,7 +108,7 @@ function MenuCard({ item, index, onViewDetails, sessionPending }) {
           type="button"
           disabled={sessionPending}
           onClick={() => onViewDetails(item._id || item.id)}
-          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-sm font-bold text-red-600 transition hover:border-red-600 hover:bg-red-600 hover:text-white disabled:cursor-wait disabled:opacity-50"
+          className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-tomato-line px-4 py-3 text-sm font-bold text-tomato transition hover:border-tomato hover:bg-tomato hover:text-white disabled:cursor-wait disabled:opacity-50"
         >
           {sessionPending ? "Please wait..." : "View Details"}
           <ArrowRight className="h-4 w-4" />
@@ -124,15 +124,15 @@ function MenuSkeleton() {
       {Array.from({ length: 6 }).map((_, index) => (
         <div
           key={index}
-          className="overflow-hidden rounded-2xl border border-orange-100 bg-white"
+          className="overflow-hidden rounded-2xl border border-latte bg-parchment"
         >
-          <div className="h-56 animate-pulse bg-orange-100" />
+          <div className="h-56 animate-pulse bg-latte" />
 
           <div className="space-y-3 p-5">
-            <div className="h-3 w-1/3 animate-pulse rounded bg-orange-100" />
-            <div className="h-5 w-2/3 animate-pulse rounded bg-orange-100" />
-            <div className="h-3 w-1/2 animate-pulse rounded bg-orange-100" />
-            <div className="h-10 animate-pulse rounded-xl bg-orange-100" />
+            <div className="h-3 w-1/3 animate-pulse rounded bg-latte" />
+            <div className="h-5 w-2/3 animate-pulse rounded bg-latte" />
+            <div className="h-3 w-1/2 animate-pulse rounded bg-latte" />
+            <div className="h-10 animate-pulse rounded-xl bg-latte" />
           </div>
         </div>
       ))}
@@ -292,22 +292,22 @@ export default function BrowseMenuPage() {
     search.trim() || category || location.trim() || sort !== "newest";
 
   return (
-    <main className="min-h-screen bg-[#fffaf4]">
+    <main className="min-h-screen bg-cream">
       {/* Page Header */}
-      <section className="border-b border-orange-100 bg-[#fff6ec]">
+      <section className="border-b-[3px] border-saffron bg-espresso">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
-            <span className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-600">
+            <span className="inline-flex items-center gap-2 rounded-full border border-cream/25 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-saffron">
               <Pizza className="h-4 w-4" />
               Discover your flavor
             </span>
 
-            <h1 className="mt-5 text-4xl font-black tracking-tight text-gray-950 sm:text-5xl">
+            <h1 className="mt-5 text-4xl font-bold tracking-tight text-cream sm:text-5xl">
               Explore Our
-              <span className="text-red-600"> Pizza Menu</span>
+              <span className="italic text-saffron"> Pizza Menu</span>
             </h1>
 
-            <p className="mt-4 leading-8 text-gray-600">
+            <p className="mt-4 leading-8 text-cream/70">
               Find your favorite pizzas from local restaurants. Search by name,
               explore categories, and discover delicious options around you.
             </p>
@@ -318,11 +318,11 @@ export default function BrowseMenuPage() {
       {/* Filters and Results */}
       <section className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         {/* Search and Filters */}
-        <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6">
+        <div className="rounded-xl border border-latte border-t-[3px] border-t-saffron bg-parchment p-5 shadow-sm sm:p-6">
           <div className="mb-5 flex items-center gap-2">
-            <SlidersHorizontal className="h-5 w-5 text-red-600" />
+            <SlidersHorizontal className="h-5 w-5 text-tomato" />
 
-            <h2 className="font-bold text-gray-900">Find Your Perfect Pizza</h2>
+            <h2 className="text-xl font-bold text-espresso">Find Your Perfect Pizza</h2>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
@@ -330,13 +330,13 @@ export default function BrowseMenuPage() {
             <div>
               <label
                 htmlFor="menu-search"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Search by name
               </label>
 
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-light" />
 
                 <input
                   id="menu-search"
@@ -344,7 +344,7 @@ export default function BrowseMenuPage() {
                   value={search}
                   onChange={(event) => setSearch(event.target.value)}
                   placeholder="Search pizzas..."
-                  className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full rounded-lg border border-latte bg-cream py-3 pl-10 pr-4 text-sm text-espresso outline-none transition placeholder:text-muted-light focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
                 />
               </div>
             </div>
@@ -353,7 +353,7 @@ export default function BrowseMenuPage() {
             <div>
               <label
                 htmlFor="category-filter"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Category
               </label>
@@ -362,7 +362,7 @@ export default function BrowseMenuPage() {
                 id="category-filter"
                 value={category}
                 onChange={(event) => setCategory(event.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-latte bg-parchment px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               >
                 <option value="">All Categories</option>
 
@@ -378,13 +378,13 @@ export default function BrowseMenuPage() {
             <div>
               <label
                 htmlFor="location-filter"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Location
               </label>
 
               <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <MapPin className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-light" />
 
                 <input
                   id="location-filter"
@@ -392,7 +392,7 @@ export default function BrowseMenuPage() {
                   value={location}
                   onChange={(event) => setLocation(event.target.value)}
                   placeholder="Enter area or city"
-                  className="w-full rounded-xl border border-gray-200 py-3 pl-10 pr-4 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full rounded-lg border border-latte bg-cream py-3 pl-10 pr-4 text-sm text-espresso outline-none transition placeholder:text-muted-light focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
                 />
               </div>
             </div>
@@ -401,7 +401,7 @@ export default function BrowseMenuPage() {
             <div>
               <label
                 htmlFor="sort-filter"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Sort by
               </label>
@@ -410,7 +410,7 @@ export default function BrowseMenuPage() {
                 id="sort-filter"
                 value={sort}
                 onChange={(event) => setSort(event.target.value)}
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-latte bg-parchment px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               >
                 <option value="newest">Newest First</option>
                 <option value="price_asc">Price: Low to High</option>
@@ -423,7 +423,7 @@ export default function BrowseMenuPage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-red-600 transition hover:text-red-700"
+              className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-tomato transition hover:text-tomato-dark"
             >
               <X className="h-4 w-4" />
               Clear all filters
@@ -434,12 +434,12 @@ export default function BrowseMenuPage() {
         {/* Result Summary */}
         <div className="mb-6 mt-9 flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
           <div>
-            <h2 className="text-xl font-bold text-gray-900">
+            <h2 className="text-xl font-bold text-espresso">
               Discover Delicious Choices
             </h2>
 
             {!loading && !error && (
-              <p className="mt-1 text-sm text-gray-500">
+              <p className="mt-1 text-sm text-muted">
                 {pagination.totalItems} menu{" "}
                 {pagination.totalItems === 1 ? "item" : "items"} found
               </p>
@@ -447,7 +447,7 @@ export default function BrowseMenuPage() {
           </div>
 
           {category && (
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-xs font-semibold text-red-700">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-tomato-soft px-4 py-2 text-xs font-semibold text-tomato-dark">
               {category}
               <button
                 type="button"
@@ -465,19 +465,19 @@ export default function BrowseMenuPage() {
 
         {/* Error */}
         {!loading && error && (
-          <div className="rounded-2xl border border-red-100 bg-white px-6 py-14 text-center">
-            <Pizza className="mx-auto h-12 w-12 text-red-300" />
+          <div className="rounded-2xl border border-tomato-mist bg-parchment px-6 py-14 text-center">
+            <Pizza className="mx-auto h-12 w-12 text-tomato-light" />
 
-            <h3 className="mt-4 text-xl font-bold text-gray-900">
+            <h3 className="mt-4 text-xl font-bold text-espresso">
               Unable to load the menu
             </h3>
 
-            <p className="mt-2 text-sm text-gray-500">{error}</p>
+            <p className="mt-2 text-sm text-muted">{error}</p>
 
             <button
               type="button"
               onClick={() => setRetry((value) => value + 1)}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-tomato px-5 py-3 text-sm font-semibold text-white transition hover:bg-tomato-dark"
             >
               <RefreshCw className="h-4 w-4" />
               Try Again
@@ -487,14 +487,14 @@ export default function BrowseMenuPage() {
 
         {/* Empty State */}
         {!loading && !error && items.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-orange-200 bg-white px-6 py-16 text-center">
-            <Pizza className="mx-auto h-14 w-14 text-orange-300" />
+          <div className="rounded-2xl border border-dashed border-latte-deep bg-parchment px-6 py-16 text-center">
+            <Pizza className="mx-auto h-14 w-14 text-burnt-light" />
 
-            <h3 className="mt-5 text-2xl font-bold text-gray-900">
+            <h3 className="mt-5 text-2xl font-bold text-espresso">
               No pizzas found
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-gray-500">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-7 text-muted">
               We could not find any menu items matching your filters. Try
               another search or clear your filters.
             </p>
@@ -503,7 +503,7 @@ export default function BrowseMenuPage() {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-6 rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-700"
+                className="mt-6 rounded-xl bg-tomato px-6 py-3 text-sm font-bold text-white transition hover:bg-tomato-dark"
               >
                 Clear Filters
               </button>
@@ -539,13 +539,13 @@ export default function BrowseMenuPage() {
                       behavior: "smooth",
                     });
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-xl border border-latte-deep bg-parchment px-4 py-3 text-sm font-semibold text-cocoa transition hover:border-tomato-light hover:text-tomato disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   <ChevronLeft className="h-4 w-4" />
                   Previous
                 </button>
 
-                <span className="rounded-xl bg-red-50 px-5 py-3 text-sm font-bold text-red-700">
+                <span className="rounded-xl bg-tomato-soft px-5 py-3 text-sm font-bold text-tomato-dark">
                   Page {page} of {pagination.totalPages}
                 </span>
 
@@ -559,7 +559,7 @@ export default function BrowseMenuPage() {
                       behavior: "smooth",
                     });
                   }}
-                  className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-3 text-sm font-semibold text-gray-700 transition hover:border-red-300 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40"
+                  className="inline-flex items-center gap-2 rounded-xl border border-latte-deep bg-parchment px-4 py-3 text-sm font-semibold text-cocoa transition hover:border-tomato-light hover:text-tomato disabled:cursor-not-allowed disabled:opacity-40"
                 >
                   Next
                   <ChevronRight className="h-4 w-4" />

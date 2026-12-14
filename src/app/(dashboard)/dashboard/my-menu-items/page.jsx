@@ -33,10 +33,10 @@ const categories = [
 ];
 
 const statusStyles = {
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-saffron-mist text-saffron-dark",
   approved: "bg-green-100 text-green-700",
-  rejected: "bg-red-100 text-red-700",
-  inactive: "bg-gray-100 text-gray-700",
+  rejected: "bg-tomato-mist text-tomato-dark",
+  inactive: "bg-sand text-cocoa",
 };
 
 const statusIcons = {
@@ -392,15 +392,15 @@ export default function MyMenuItemsPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="mb-2 text-sm font-semibold text-red-600">
+          <p className="mb-2 text-sm font-semibold text-tomato">
             Vendor Dashboard
           </p>
 
-          <h1 className="text-2xl font-bold text-[#2b1c16] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-espresso sm:text-3xl">
             My Menu Items
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             Manage your menu items, availability and approval status.
           </p>
         </div>
@@ -408,7 +408,7 @@ export default function MyMenuItemsPage() {
         <button
           onClick={() => fetchMyItems(true)}
           disabled={loading || refreshing || Boolean(actionId)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte bg-parchment px-4 py-2.5 text-sm font-semibold text-cocoa transition hover:bg-cream disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -428,10 +428,10 @@ export default function MyMenuItemsPage() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm"
+            className="rounded-2xl border border-sand bg-parchment p-4 shadow-sm"
           >
-            <p className="text-sm text-gray-500">{stat.label}</p>
-            <p className="mt-2 text-2xl font-bold text-[#2b1c16]">
+            <p className="text-sm text-muted">{stat.label}</p>
+            <p className="mt-2 text-2xl font-bold text-espresso">
               {loading ? "—" : stat.value}
             </p>
           </div>
@@ -446,8 +446,8 @@ export default function MyMenuItemsPage() {
             onClick={() => setFilter(item.value)}
             className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
               filter === item.value
-                ? "bg-red-600 text-white"
-                : "border border-gray-200 bg-white text-gray-600 hover:border-red-300"
+                ? "bg-tomato text-white"
+                : "border border-latte bg-parchment text-cocoa hover:border-tomato-light"
             }`}
           >
             {item.label}
@@ -473,7 +473,7 @@ export default function MyMenuItemsPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-tomato-line bg-tomato-soft px-4 py-3 text-sm text-tomato-dark"
         >
           {error}
         </div>
@@ -485,12 +485,12 @@ export default function MyMenuItemsPage() {
           {[1, 2, 3].map((number) => (
             <div
               key={number}
-              className="animate-pulse overflow-hidden rounded-2xl border bg-white"
+              className="animate-pulse overflow-hidden rounded-2xl border bg-parchment"
             >
-              <div className="h-48 bg-gray-100" />
+              <div className="h-48 bg-sand" />
               <div className="space-y-3 p-5">
-                <div className="h-5 w-2/3 rounded bg-gray-100" />
-                <div className="h-4 w-full rounded bg-gray-100" />
+                <div className="h-5 w-2/3 rounded bg-sand" />
+                <div className="h-4 w-full rounded bg-sand" />
               </div>
             </div>
           ))}
@@ -499,16 +499,16 @@ export default function MyMenuItemsPage() {
 
       {/* Empty State */}
       {!loading && !error && filteredItems.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-          <ImageIcon size={35} className="mx-auto mb-4 text-orange-500" />
+        <div className="rounded-2xl border border-dashed border-latte-deep bg-parchment px-6 py-16 text-center">
+          <ImageIcon size={35} className="mx-auto mb-4 text-burnt" />
 
-          <h2 className="text-lg font-bold text-[#2b1c16]">
+          <h2 className="text-lg font-bold text-espresso">
             {items.length === 0
               ? "You haven't added any menu items yet"
               : "No items in this category"}
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             {items.length === 0
               ? "Add your first menu item to get started."
               : "Try another status filter."}
@@ -528,9 +528,9 @@ export default function MyMenuItemsPage() {
             return (
               <article
                 key={item._id}
-                className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm transition hover:shadow-md"
               >
-                <div className="relative h-52 bg-gray-100">
+                <div className="relative h-52 bg-sand">
                   {imageUrl ? (
                     <img
                       src={imageUrl}
@@ -538,7 +538,7 @@ export default function MyMenuItemsPage() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-gray-400">
+                    <div className="flex h-full items-center justify-center text-muted-light">
                       <ImageIcon size={40} />
                     </div>
                   )}
@@ -556,25 +556,25 @@ export default function MyMenuItemsPage() {
                 <div className="space-y-4 p-5">
                   <div>
                     <div className="flex items-start justify-between gap-3">
-                      <h2 className="text-lg font-bold text-[#2b1c16]">
+                      <h2 className="text-lg font-bold text-espresso">
                         {item.itemName || "Untitled Menu Item"}
                       </h2>
 
-                      <span className="shrink-0 font-bold text-red-600">
+                      <span className="shrink-0 font-bold text-tomato">
                         ৳{Number(item.price || 0).toLocaleString("en-BD")}
                       </span>
                     </div>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       {item.category || "Uncategorized"}
                     </p>
                   </div>
 
-                  <p className="line-clamp-3 text-sm leading-6 text-gray-600">
+                  <p className="line-clamp-3 text-sm leading-6 text-cocoa">
                     {item.description || "No description available."}
                   </p>
 
-                  <div className="space-y-2 border-t border-gray-100 pt-3 text-sm text-gray-500">
+                  <div className="space-y-2 border-t border-sand pt-3 text-sm text-muted">
                     <p className="flex items-center gap-2">
                       <MapPin size={15} />
                       {item.location || "Location not provided"}
@@ -589,7 +589,7 @@ export default function MyMenuItemsPage() {
 
                   {/* Status Information */}
                   {status === "pending" && (
-                    <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm text-amber-700">
+                    <div className="rounded-xl border border-saffron-line bg-saffron-soft p-3 text-sm text-saffron-dark">
                       Waiting for Admin approval.
                     </div>
                   )}
@@ -601,7 +601,7 @@ export default function MyMenuItemsPage() {
                   )}
 
                   {status === "rejected" && (
-                    <div className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700">
+                    <div className="rounded-xl border border-tomato-line bg-tomato-soft p-3 text-sm text-tomato-dark">
                       <p className="font-semibold">Admin feedback:</p>
                       <p className="mt-1">
                         {item.rejectionReason ||
@@ -611,17 +611,17 @@ export default function MyMenuItemsPage() {
                   )}
 
                   {status === "inactive" && (
-                    <div className="rounded-xl border border-gray-200 bg-gray-50 p-3 text-sm text-gray-600">
+                    <div className="rounded-xl border border-latte bg-cream p-3 text-sm text-cocoa">
                       This item is currently unavailable.
                     </div>
                   )}
 
                   {/* Actions */}
-                  <div className="grid grid-cols-2 gap-2 border-t border-gray-100 pt-4">
+                  <div className="grid grid-cols-2 gap-2 border-t border-sand pt-4">
                     <button
                       onClick={() => openEditModal(item)}
                       disabled={Boolean(actionId)}
-                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-red-300 hover:text-red-600 disabled:opacity-50"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte px-3 py-2.5 text-sm font-semibold text-cocoa transition hover:border-tomato-light hover:text-tomato disabled:opacity-50"
                     >
                       <Edit size={16} />
                       Edit
@@ -631,7 +631,7 @@ export default function MyMenuItemsPage() {
                       <button
                         onClick={() => handleAvailability(item)}
                         disabled={Boolean(actionId)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 px-3 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-orange-300 hover:text-orange-600 disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte px-3 py-2.5 text-sm font-semibold text-cocoa transition hover:border-burnt-light hover:text-burnt-dark disabled:opacity-50"
                       >
                         <Power size={16} />
                         {status === "approved" ? "Deactivate" : "Activate"}
@@ -640,7 +640,7 @@ export default function MyMenuItemsPage() {
                       <button
                         disabled
                         title="Availability can be managed after approval"
-                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-100 px-3 py-2.5 text-sm font-semibold text-gray-300"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl border border-sand px-3 py-2.5 text-sm font-semibold text-latte-deep"
                       >
                         <Power size={16} />
                         Availability
@@ -650,8 +650,8 @@ export default function MyMenuItemsPage() {
 
                   {/* Delete Confirmation */}
                   {confirmDeleteId === item._id ? (
-                    <div className="space-y-3 rounded-xl border border-red-200 bg-red-50 p-3">
-                      <p className="text-sm text-red-700">
+                    <div className="space-y-3 rounded-xl border border-tomato-line bg-tomato-soft p-3">
+                      <p className="text-sm text-tomato-dark">
                         Are you sure you want to delete this item? Items with order history cannot be deleted.
                       </p>
 
@@ -659,7 +659,7 @@ export default function MyMenuItemsPage() {
                         <button
                           onClick={() => handleDelete(item._id)}
                           disabled={Boolean(actionId)}
-                          className="rounded-lg bg-red-600 px-3 py-2 text-sm font-semibold text-white hover:bg-red-700 disabled:opacity-50"
+                          className="rounded-lg bg-tomato px-3 py-2 text-sm font-semibold text-white hover:bg-tomato-dark disabled:opacity-50"
                         >
                           {isProcessing ? "Deleting..." : "Confirm Delete"}
                         </button>
@@ -667,7 +667,7 @@ export default function MyMenuItemsPage() {
                         <button
                           onClick={() => setConfirmDeleteId("")}
                           disabled={Boolean(actionId)}
-                          className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700"
+                          className="rounded-lg border border-latte bg-parchment px-3 py-2 text-sm font-semibold text-cocoa"
                         >
                           Cancel
                         </button>
@@ -677,7 +677,7 @@ export default function MyMenuItemsPage() {
                     <button
                       onClick={() => setConfirmDeleteId(item._id)}
                       disabled={Boolean(actionId)}
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-3 py-2.5 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-tomato-line px-3 py-2.5 text-sm font-semibold text-tomato transition hover:bg-tomato-soft disabled:opacity-50"
                     >
                       <Trash2 size={16} />
                       Delete Item
@@ -692,14 +692,14 @@ export default function MyMenuItemsPage() {
 
       {/* Edit Modal */}
       {editingItem && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/50 p-4">
-          <div className="my-auto w-full max-w-2xl rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 p-5">
+        <div className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-espresso/60 p-4 backdrop-blur-[2px]">
+          <div className="my-auto w-full max-w-2xl rounded-xl border-t-[3px] border-saffron bg-parchment shadow-xl">
+            <div className="flex items-center justify-between border-b border-sand p-5">
               <div>
-                <h2 className="text-xl font-bold text-[#2b1c16]">
+                <h2 className="text-xl font-bold text-espresso">
                   Edit Menu Item
                 </h2>
-                <p className="mt-1 text-sm text-gray-500">
+                <p className="mt-1 text-sm text-muted">
                   Updated items must be approved again by Admin.
                 </p>
               </div>
@@ -708,7 +708,7 @@ export default function MyMenuItemsPage() {
                 type="button"
                 onClick={closeEditModal}
                 disabled={Boolean(actionId)}
-                className="rounded-lg p-2 text-gray-500 hover:bg-gray-100"
+                className="rounded-lg p-2 text-muted hover:bg-sand"
               >
                 <X size={21} />
               </button>
@@ -716,7 +716,7 @@ export default function MyMenuItemsPage() {
 
             <form onSubmit={handleUpdate} className="space-y-4 p-5">
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+                <label className="mb-1.5 block text-sm font-semibold text-cocoa">
                   Item Name
                 </label>
                 <input
@@ -731,12 +731,12 @@ export default function MyMenuItemsPage() {
                       itemName: event.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                  className="w-full rounded-xl border border-latte px-4 py-3 outline-none focus:border-tomato-mid focus:ring-2 focus:ring-tomato-mist"
                 />
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+                <label className="mb-1.5 block text-sm font-semibold text-cocoa">
                   Category
                 </label>
                 <select
@@ -747,7 +747,7 @@ export default function MyMenuItemsPage() {
                       category: event.target.value,
                     }))
                   }
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 outline-none focus:border-red-400"
+                  className="w-full rounded-xl border border-latte bg-parchment px-4 py-3 outline-none focus:border-tomato-mid"
                 >
                   {categories.map((category) => (
                     <option key={category} value={category}>
@@ -758,7 +758,7 @@ export default function MyMenuItemsPage() {
               </div>
 
               <div>
-                <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+                <label className="mb-1.5 block text-sm font-semibold text-cocoa">
                   Description
                 </label>
                 <textarea
@@ -773,13 +773,13 @@ export default function MyMenuItemsPage() {
                       description: event.target.value,
                     }))
                   }
-                  className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-red-400"
+                  className="w-full resize-y rounded-xl border border-latte px-4 py-3 outline-none focus:border-tomato-mid"
                 />
               </div>
 
               <div className="grid gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-cocoa">
                     Price (৳)
                   </label>
                   <input
@@ -794,12 +794,12 @@ export default function MyMenuItemsPage() {
                         price: event.target.value,
                       }))
                     }
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-red-400"
+                    className="w-full rounded-xl border border-latte px-4 py-3 outline-none focus:border-tomato-mid"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-sm font-semibold text-gray-700">
+                  <label className="mb-1.5 block text-sm font-semibold text-cocoa">
                     Location
                   </label>
                   <input
@@ -813,13 +813,13 @@ export default function MyMenuItemsPage() {
                         location: event.target.value,
                       }))
                     }
-                    className="w-full rounded-xl border border-gray-200 px-4 py-3 outline-none focus:border-red-400"
+                    className="w-full rounded-xl border border-latte px-4 py-3 outline-none focus:border-tomato-mid"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
-                <label className="block text-sm font-semibold text-gray-700">
+                <label className="block text-sm font-semibold text-cocoa">
                   Current Images
                 </label>
 
@@ -829,12 +829,12 @@ export default function MyMenuItemsPage() {
                       key={`${image}-${index}`}
                       src={image}
                       alt={`Current image ${index + 1}`}
-                      className="h-16 w-16 rounded-lg border border-gray-200 object-cover"
+                      className="h-16 w-16 rounded-lg border border-latte object-cover"
                     />
                   ))}
                 </div>
 
-                <label className="block text-sm font-semibold text-gray-700">
+                <label className="block text-sm font-semibold text-cocoa">
                   Replace Images (Optional)
                 </label>
 
@@ -843,10 +843,10 @@ export default function MyMenuItemsPage() {
                   accept="image/jpeg,image/png,image/webp"
                   multiple
                   onChange={handleFileChange}
-                  className="w-full rounded-xl border border-gray-200 p-3 text-sm"
+                  className="w-full rounded-xl border border-latte p-3 text-sm"
                 />
 
-                <p className="text-xs leading-5 text-gray-500">
+                <p className="text-xs leading-5 text-muted">
                   Select 1 to 4 new images to replace all existing images.
                   Each file must be JPG, PNG or WEBP and no larger than 3 MB.
                   Leave this empty to keep the current images.
@@ -859,12 +859,12 @@ export default function MyMenuItemsPage() {
                 )}
               </div>
 
-              <div className="flex flex-col-reverse gap-3 border-t border-gray-100 pt-4 sm:flex-row sm:justify-end">
+              <div className="flex flex-col-reverse gap-3 border-t border-sand pt-4 sm:flex-row sm:justify-end">
                 <button
                   type="button"
                   onClick={closeEditModal}
                   disabled={Boolean(actionId)}
-                  className="rounded-xl border border-gray-200 px-5 py-3 text-sm font-semibold text-gray-700 hover:bg-gray-50"
+                  className="rounded-xl border border-latte px-5 py-3 text-sm font-semibold text-cocoa hover:bg-cream"
                 >
                   Cancel
                 </button>
@@ -872,7 +872,7 @@ export default function MyMenuItemsPage() {
                 <button
                   type="submit"
                   disabled={Boolean(actionId)}
-                  className="rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                  className="rounded-xl bg-tomato px-5 py-3 text-sm font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   {actionId === editingItem._id
                     ? "Saving Changes..."

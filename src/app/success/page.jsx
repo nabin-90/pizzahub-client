@@ -53,9 +53,9 @@ async function SuccessContent({ searchParams }) {
   }
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#fffaf4] px-4 py-12">
-      <div className="w-full max-w-xl overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-xl">
-        <div className="h-2 bg-gradient-to-r from-green-400 to-emerald-600" />
+    <main className="flex min-h-screen items-center justify-center bg-cream px-4 py-12">
+      <div className="w-full max-w-xl overflow-hidden rounded-2xl border border-latte bg-parchment shadow-xl">
+        <div className="h-2 bg-saffron" />
 
         <div className="px-6 py-12 text-center sm:px-10">
 
@@ -68,29 +68,29 @@ async function SuccessContent({ searchParams }) {
             Payment Successful
           </div>
 
-          <h1 className="mt-5 text-3xl font-extrabold text-gray-900 sm:text-4xl">
+          <h1 className="mt-5 text-3xl font-extrabold text-espresso sm:text-4xl">
             Congratulations!
           </h1>
 
-          <p className="mt-4 leading-7 text-gray-600">
+          <p className="mt-4 leading-7 text-cocoa">
             Your Premium subscription payment has been received.
             We are confirming your subscription securely.
           </p>
 
-          <div className="mt-8 rounded-2xl bg-gradient-to-br from-red-600 to-orange-500 p-6 text-left text-white">
+          <div className="mt-8 rounded-xl border-t-[3px] border-saffron bg-espresso p-6 text-left text-white dark:text-[#29231f]">
             <div className="flex items-center justify-between">
-              <Crown size={36} className="text-yellow-300" />
+              <Crown size={36} className="text-saffron" />
 
-              <span className="rounded-full bg-white/20 px-3 py-1 text-xs font-bold">
+              <span className="rounded-full bg-saffron px-3 py-1 text-xs font-bold text-espresso">
                 PREMIUM
               </span>
             </div>
 
-            <h2 className="mt-5 text-2xl font-bold">
+            <h2 className="mt-5 text-2xl font-bold text-cream">
               PizzaHub Premium
             </h2>
 
-            <p className="mt-2 text-sm text-orange-100">
+            <p className="mt-2 text-sm text-cream/70">
               Unlimited active menu items, featured placement,
               and Premium vendor badge.
             </p>
@@ -101,22 +101,22 @@ async function SuccessContent({ searchParams }) {
             </div>
           </div>
 
-          <p className="mt-6 text-sm text-gray-500">
+          <p className="mt-6 text-sm text-muted">
             Payment confirmation for{" "}
-            <span className="font-semibold text-gray-700">
+            <span className="font-semibold text-cocoa">
               {user.email}
             </span>
           </p>
 
           <Link
             href="/dashboard"
-            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-4 font-bold text-white transition hover:bg-red-700"
+            className="mt-8 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-tomato px-6 py-4 font-bold text-white transition hover:bg-tomato-dark"
           >
             Go to Dashboard
             <ArrowRight size={19} />
           </Link>
 
-          <p className="mt-6 text-xs text-gray-400">
+          <p className="mt-6 text-xs text-muted-light">
             Thank you for choosing PizzaHub Premium!
           </p>
         </div>
@@ -129,8 +129,8 @@ export default function SuccessPage({ searchParams }) {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-screen items-center justify-center bg-[#fffaf4]">
-          <p className="font-medium text-gray-600">
+        <main className="flex min-h-screen items-center justify-center bg-cream">
+          <p className="font-medium text-cocoa">
             Verifying your payment...
           </p>
         </main>

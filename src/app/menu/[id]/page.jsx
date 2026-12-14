@@ -262,13 +262,24 @@ function MenuDetailsContent() {
   // Loading state
   if (isPending || loading || redirecting) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#fffaf4]">
-        <Toaster position="top-right" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-cream">
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#29231f",
+              color: "#f6efe3",
+              border: "1px solid #e8b95f",
+              borderRadius: "10px",
+              fontSize: "14px",
+            },
+          }}
+        />
 
         <div className="text-center">
-          <Loader2 className="mx-auto h-10 w-10 animate-spin text-red-600" />
+          <Loader2 className="mx-auto h-10 w-10 animate-spin text-tomato" />
 
-          <p className="mt-4 text-sm font-medium text-gray-600">
+          <p className="mt-4 text-sm font-medium text-cocoa">
             {redirecting
               ? "Redirecting to sign in..."
               : "Loading pizza details..."}
@@ -281,23 +292,34 @@ function MenuDetailsContent() {
   // Error / Not Found state
   if (error || !item) {
     return (
-      <main className="flex min-h-[70vh] items-center justify-center bg-[#fffaf4] px-4">
-        <Toaster position="top-right" />
+      <main className="flex min-h-[70vh] items-center justify-center bg-cream px-4">
+        <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#29231f",
+              color: "#f6efe3",
+              border: "1px solid #e8b95f",
+              borderRadius: "10px",
+              fontSize: "14px",
+            },
+          }}
+        />
 
-        <div className="w-full max-w-md rounded-2xl border border-red-100 bg-white p-8 text-center shadow-sm">
-          <AlertCircle className="mx-auto h-14 w-14 text-red-400" />
+        <div className="w-full max-w-md rounded-2xl border border-tomato-mist bg-parchment p-8 text-center shadow-sm">
+          <AlertCircle className="mx-auto h-14 w-14 text-tomato-mid" />
 
-          <h1 className="mt-5 text-2xl font-bold text-gray-900">
+          <h1 className="mt-5 text-2xl font-bold text-espresso">
             Pizza not found
           </h1>
 
-          <p className="mt-3 text-sm leading-7 text-gray-500">
+          <p className="mt-3 text-sm leading-7 text-muted">
             {error || "This menu item may have been removed or is no longer available."}
           </p>
 
           <Link
             href="/menu"
-            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-red-600 px-6 py-3 text-sm font-bold text-white transition hover:bg-red-700"
+            className="mt-6 inline-flex items-center gap-2 rounded-xl bg-tomato px-6 py-3 text-sm font-bold text-white transition hover:bg-tomato-dark"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to Menu
@@ -313,8 +335,19 @@ function MenuDetailsContent() {
     "Local restaurant";
 
   return (
-    <main className="min-h-screen bg-[#fffaf4] py-10 sm:py-14">
-      <Toaster position="top-right" />
+    <main className="min-h-screen bg-cream py-10 sm:py-14">
+      <Toaster
+          position="top-right"
+          toastOptions={{
+            style: {
+              background: "#29231f",
+              color: "#f6efe3",
+              border: "1px solid #e8b95f",
+              borderRadius: "10px",
+              fontSize: "14px",
+            },
+          }}
+        />
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
 
@@ -322,7 +355,7 @@ function MenuDetailsContent() {
         <button
           type="button"
           onClick={() => router.push("/menu")}
-          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-gray-600 transition hover:text-red-600"
+          className="mb-8 inline-flex items-center gap-2 text-sm font-semibold text-cocoa transition hover:text-tomato"
         >
           <ArrowLeft className="h-4 w-4" />
           Back to Menu
@@ -331,9 +364,9 @@ function MenuDetailsContent() {
         <div className="grid items-start gap-8 lg:grid-cols-2">
 
           {/* Left: Images */}
-          <section className="overflow-hidden rounded-3xl border border-orange-100 bg-white p-3 shadow-sm sm:p-5">
+          <section className="overflow-hidden rounded-3xl border border-latte bg-parchment p-3 shadow-sm sm:p-5">
 
-            <div className="relative h-72 overflow-hidden rounded-2xl bg-orange-50 sm:h-[440px]">
+            <div className="relative h-72 overflow-hidden rounded-2xl bg-burnt-soft sm:h-[440px]">
               <img
                 src={currentImage}
                 alt={item.itemName}
@@ -345,7 +378,7 @@ function MenuDetailsContent() {
               />
 
               {item.vendor?.subscriptionPlan === "premium" && (
-                <span className="absolute left-4 top-4 rounded-full bg-amber-400 px-4 py-2 text-xs font-bold text-amber-950 shadow">
+                <span className="absolute left-4 top-4 rounded-full bg-saffron px-4 py-2 text-xs font-bold text-espresso shadow">
                   Premium Vendor
                 </span>
               )}
@@ -360,7 +393,7 @@ function MenuDetailsContent() {
                       )
                     }
                     aria-label="Previous image"
-                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:bg-white"
+                    className="absolute left-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-espresso shadow transition hover:bg-parchment"
                   >
                     <ChevronLeft className="h-5 w-5" />
                   </button>
@@ -373,7 +406,7 @@ function MenuDetailsContent() {
                       )
                     }
                     aria-label="Next image"
-                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-gray-900 shadow transition hover:bg-white"
+                    className="absolute right-3 top-1/2 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-white/90 text-espresso shadow transition hover:bg-parchment"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
@@ -390,8 +423,8 @@ function MenuDetailsContent() {
                     onClick={() => setSelectedImage(index)}
                     className={`h-20 w-24 shrink-0 overflow-hidden rounded-xl border-2 transition ${
                       selectedImage === index
-                        ? "border-red-600"
-                        : "border-transparent hover:border-orange-300"
+                        ? "border-tomato"
+                        : "border-transparent hover:border-burnt-light"
                     }`}
                   >
                     <img
@@ -411,41 +444,41 @@ function MenuDetailsContent() {
 
           {/* Right: Item Information */}
           <section>
-            <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border border-latte bg-parchment p-6 shadow-sm sm:p-8">
 
-              <span className="inline-flex items-center gap-2 rounded-full bg-red-50 px-4 py-2 text-xs font-bold uppercase tracking-wide text-red-600">
+              <span className="inline-flex items-center gap-2 rounded-full bg-tomato-soft px-4 py-2 text-xs font-bold uppercase tracking-wide text-tomato">
                 <Pizza className="h-4 w-4" />
                 {item.category || "Pizza"}
               </span>
 
-              <h1 className="mt-5 text-3xl font-black tracking-tight text-gray-950 sm:text-4xl">
+              <h1 className="mt-5 text-3xl font-black tracking-tight text-espresso sm:text-4xl">
                 {item.itemName}
               </h1>
 
-              <p className="mt-4 text-3xl font-extrabold text-red-600">
+              <p className="mt-4 text-3xl font-extrabold text-tomato">
                 {formatPrice(item.price)}
               </p>
 
-              <p className="mt-6 whitespace-pre-line text-base leading-8 text-gray-600">
+              <p className="mt-6 whitespace-pre-line text-base leading-8 text-cocoa">
                 {item.description || "A delicious choice from our local restaurant partner."}
               </p>
 
-              <div className="my-7 space-y-4 border-y border-orange-100 py-6">
+              <div className="my-7 space-y-4 border-y border-latte py-6">
 
                 <div className="flex items-start gap-3">
-                  <Store className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                  <Store className="mt-0.5 h-5 w-5 shrink-0 text-tomato" />
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-light">
                       Restaurant
                     </p>
 
-                    <p className="mt-1 font-bold text-gray-900">
+                    <p className="mt-1 font-bold text-espresso">
                       {vendorName}
                     </p>
 
                     {item.vendor?.name && item.vendor.name !== vendorName && (
-                      <p className="mt-1 text-sm text-gray-500">
+                      <p className="mt-1 text-sm text-muted">
                         Owner: {item.vendor.name}
                       </p>
                     )}
@@ -453,28 +486,28 @@ function MenuDetailsContent() {
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                  <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-tomato" />
 
                   <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-gray-400">
+                    <p className="text-xs font-semibold uppercase tracking-wide text-muted-light">
                       Restaurant Location
                     </p>
 
-                    <p className="mt-1 font-medium text-gray-900">
+                    <p className="mt-1 font-medium text-espresso">
                       {item.location || "Location not provided"}
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-tomato" />
 
                   <div>
-                    <p className="font-semibold text-gray-900">
+                    <p className="font-semibold text-espresso">
                       Reviewed Menu Item
                     </p>
 
-                    <p className="mt-1 text-sm text-gray-500">
+                    <p className="mt-1 text-sm text-muted">
                       This item is approved and available for ordering.
                     </p>
                   </div>
@@ -483,12 +516,12 @@ function MenuDetailsContent() {
 
               {/* Own Vendor Item */}
               {isOwnItem && (
-                <div className="rounded-xl border border-orange-200 bg-orange-50 p-4">
-                  <p className="font-semibold text-orange-800">
+                <div className="rounded-xl border border-latte-deep bg-burnt-soft p-4">
+                  <p className="font-semibold text-burnt-dark">
                     This is your own menu item.
                   </p>
 
-                  <p className="mt-1 text-sm text-orange-700">
+                  <p className="mt-1 text-sm text-burnt-dark">
                     You cannot place an order for your own item.
                   </p>
                 </div>
@@ -496,12 +529,12 @@ function MenuDetailsContent() {
 
               {/* Admin Restriction */}
               {role === "admin" && (
-                <div className="rounded-xl border border-blue-200 bg-blue-50 p-4">
-                  <p className="font-semibold text-blue-800">
+                <div className="rounded-xl border border-latte-deep bg-burnt-soft p-4">
+                  <p className="font-semibold text-espresso">
                     Admin account
                   </p>
 
-                  <p className="mt-1 text-sm text-blue-700">
+                  <p className="mt-1 text-sm text-cocoa">
                     Admin accounts cannot place customer orders.
                   </p>
                 </div>
@@ -511,19 +544,19 @@ function MenuDetailsContent() {
               {canOrder && !isOwnItem && (
                 <form
                   onSubmit={handleOrderSubmit}
-                  className="mt-7 rounded-2xl bg-[#fff8ef] p-5 sm:p-6"
+                  className="mt-7 rounded-xl border border-latte border-t-[3px] border-t-saffron bg-burnt-soft p-5 sm:p-6"
                 >
                   <div className="mb-5 flex items-center gap-3">
-                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-100 text-red-600">
+                    <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-tomato-mist text-tomato">
                       <ShoppingBag className="h-5 w-5" />
                     </span>
 
                     <div>
-                      <h2 className="text-xl font-bold text-gray-900">
+                      <h2 className="text-xl font-bold text-espresso">
                         Place Your Order
                       </h2>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-muted">
                         Provide your delivery information.
                       </p>
                     </div>
@@ -533,13 +566,13 @@ function MenuDetailsContent() {
                   <div>
                     <label
                       htmlFor="deliveryDate"
-                      className="mb-2 block text-sm font-semibold text-gray-700"
+                      className="mb-2 block text-sm font-semibold text-cocoa"
                     >
                       Delivery Date *
                     </label>
 
                     <div className="relative">
-                      <CalendarDays className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                      <CalendarDays className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-light" />
 
                       <input
                         id="deliveryDate"
@@ -549,7 +582,7 @@ function MenuDetailsContent() {
                         value={formData.deliveryDate}
                         onChange={handleChange}
                         required
-                        className="w-full rounded-xl border border-gray-200 bg-white py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                        className="w-full rounded-xl border border-latte bg-parchment py-3 pl-11 pr-4 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
                       />
                     </div>
                   </div>
@@ -558,7 +591,7 @@ function MenuDetailsContent() {
                   <div className="mt-5">
                     <label
                       htmlFor="deliveryAddress"
-                      className="mb-2 block text-sm font-semibold text-gray-700"
+                      className="mb-2 block text-sm font-semibold text-cocoa"
                     >
                       Delivery Address *
                     </label>
@@ -573,7 +606,7 @@ function MenuDetailsContent() {
                       rows={3}
                       required
                       placeholder="Enter your full delivery address..."
-                      className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                      className="w-full resize-y rounded-xl border border-latte bg-parchment px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
                     />
                   </div>
 
@@ -581,10 +614,10 @@ function MenuDetailsContent() {
                   <div className="mt-5">
                     <label
                       htmlFor="message"
-                      className="mb-2 block text-sm font-semibold text-gray-700"
+                      className="mb-2 block text-sm font-semibold text-cocoa"
                     >
                       Additional Message
-                      <span className="ml-2 font-normal text-gray-400">
+                      <span className="ml-2 font-normal text-muted-light">
                         (Optional)
                       </span>
                     </label>
@@ -597,10 +630,10 @@ function MenuDetailsContent() {
                       maxLength={500}
                       rows={3}
                       placeholder="Special instructions for your order..."
-                      className="w-full resize-y rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                      className="w-full resize-y rounded-xl border border-latte bg-parchment px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
                     />
 
-                    <p className="mt-1 text-right text-xs text-gray-400">
+                    <p className="mt-1 text-right text-xs text-muted-light">
                       {formData.message.length}/500
                     </p>
                   </div>
@@ -617,7 +650,7 @@ function MenuDetailsContent() {
                   <button
                     type="submit"
                     disabled={orderLoading}
-                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-4 font-bold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-tomato px-6 py-4 font-bold text-white shadow-lg shadow-tomato/20 transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     {orderLoading ? (
                       <>
@@ -645,8 +678,8 @@ export default function MenuDetailsPage() {
   return (
     <Suspense
       fallback={
-        <main className="flex min-h-[70vh] items-center justify-center bg-[#fffaf4]">
-          <p className="text-sm font-medium text-gray-600">
+        <main className="flex min-h-[70vh] items-center justify-center bg-cream">
+          <p className="text-sm font-medium text-cocoa">
             Loading pizza details...
           </p>
         </main>

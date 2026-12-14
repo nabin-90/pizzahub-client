@@ -1,26 +1,167 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* PizzaHub — Modern Artisan Pizzeria design tokens */
+@theme {
+  --color-tomato: #a9362b;
+  --color-tomato-dark: #86271e;
+  --color-tomato-soft: #f8e9e0;
+  --color-tomato-mist: #f3dcd0;
+  --color-tomato-line: #e6c0ae;
+  --color-tomato-light: #d98a78;
+  --color-tomato-mid: #bf5a45;
+
+  --color-burnt: #d97835;
+  --color-burnt-dark: #b45c20;
+  --color-burnt-soft: #fbf0e1;
+  --color-burnt-light: #e8a06a;
+
+  --color-saffron: #e8b95f;
+  --color-saffron-dark: #8a651c;
+  --color-saffron-soft: #faefdb;
+  --color-saffron-mist: #f5e3ba;
+  --color-saffron-line: #e3c98d;
+
+  --color-cream: #f6efe3;
+  --color-parchment: #fffcf5;
+  --color-sand: #efe6d3;
+  --color-latte: #e7dbc4;
+  --color-latte-deep: #d9c8a6;
+
+  --color-espresso: #29231f;
+  --color-cocoa: #4e4036;
+  --color-muted: #6e5d4f;
+  --color-muted-light: #8a7461;
+
+  --color-success: #2f7a4d;
+  --color-success-soft: #e4f0e8;
+
+  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+/* Class-based dark mode (toggled on <html> by ThemeToggle) */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Dark counterparts of the Modern Artisan tokens. Every component uses
+ * semantic tokens (cream/parchment/espresso/tomato/saffron/...), so
+ * remapping the tokens under .dark themes the whole site consistently:
+ * warm espresso surfaces, cream text, and deepened saffron so light text
+ * on saffron badges/buttons keeps accessible contrast.
+ */
+.dark {
+  color-scheme: dark;
+
+  --color-tomato: #dd5340;
+  --color-tomato-dark: #f2a188;
+  --color-tomato-soft: #3f211b;
+  --color-tomato-mist: #552b21;
+  --color-tomato-line: #7a4234;
+  --color-tomato-light: #eda184;
+  --color-tomato-mid: #e87a5f;
+
+  --color-burnt: #eda15c;
+  --color-burnt-dark: #f4b878;
+  --color-burnt-soft: #3d2812;
+  --color-burnt-light: #f0be8a;
+
+  --color-saffron: #8f6a1d;
+  --color-saffron-dark: #eec96f;
+  --color-saffron-soft: #3a2c10;
+  --color-saffron-mist: #4d3a14;
+  --color-saffron-line: #6e551f;
+
+  --color-cream: #1b140f;
+  --color-parchment: #282019;
+  --color-sand: #33271d;
+  --color-latte: #463625;
+  --color-latte-deep: #5f4a33;
+
+  --color-espresso: #f3e9d7;
+  --color-cocoa: #e6d5be;
+  --color-muted: #b7a189;
+  --color-muted-light: #9a8471;
+
+  --color-success: #5ecb87;
+  --color-success-soft: #1e3529;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/*
+ * A few surfaces use raw Tailwind palette classes instead of tokens.
+ * Darken those greens (and keep their text readable) under .dark, and
+ * keep the espresso modal backdrop dark instead of flipping with the
+ * espresso token.
+ */
+.dark .bg-green-50 {
+  background-color: #1e3529;
+}
+
+.dark .bg-green-100 {
+  background-color: #274434;
+}
+
+.dark .text-green-600,
+.dark .text-green-700,
+.dark .text-green-800 {
+  color: #7ed39b;
+}
+
+.dark .border-green-100,
+.dark .border-green-200 {
+  border-color: #2c4a38;
+}
+
+.dark .bg-espresso\/60 {
+  background-color: rgb(24 16 11 / 0.72);
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-espresso);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Editorial headings; dashboard body content stays in Manrope */
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background-color: var(--color-saffron);
+  color: var(--color-espresso);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-tomato);
+  outline-offset: 2px;
+}
+
+/* Slim warm scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-latte-deep) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--color-latte-deep);
+  border-radius: 999px;
+}
+
+/* Thin rules used as section dividers in the artisan system */
+.rule-saffron {
+  height: 3px;
+  background-color: var(--color-saffron);
 }

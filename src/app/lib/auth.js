@@ -105,17 +105,25 @@ export const auth = betterAuth({
         }
       }
 
-      // Prevent users from changing their own role
-      if (
-        ctx.path === "/update-user" &&
-        Object.prototype.hasOwnProperty.call(
-          ctx.body || {},
-          "role"
-        )
-      ) {
-        throw new APIError("FORBIDDEN", {
-          message: "You cannot change your account role.",
-        });
+      // Prevent users from changing their own role or subscription.
+      // subscriptionPlan/subscriptionExpiresAt are also input: false above,
+      // so they can never be set through the client API.
+      if (ctx.path === "/update-user") {
+        const protectedFields = [
+          "role",
+          "subscriptionPlan",
+          "subscriptionExpiresAt",
+        ];
+
+        const attemptedField = protectedFields.find((field) =>
+          Object.prototype.hasOwnProperty.call(ctx.body || {}, field)
+        );
+
+        if (attemptedField) {
+          throw new APIError("FORBIDDEN", {
+            message: "You cannot change your account role or subscription.",
+          });
+        }
       }
     }),
   },

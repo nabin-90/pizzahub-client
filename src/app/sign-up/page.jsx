@@ -91,18 +91,34 @@ export default function SignUpPage() {
   };
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#fff8ef] px-4 py-10">
-      <div className="w-full max-w-md rounded-2xl border border-orange-100 bg-white p-6 shadow-sm sm:p-8">
-        <div className="mb-7 text-center">
-          <p className="text-sm font-bold uppercase tracking-[0.2em] text-red-600">
+    <main className="flex min-h-screen items-center justify-center bg-cream px-4 py-10">
+      <div className="grid w-full max-w-4xl overflow-hidden rounded-2xl border border-latte bg-parchment shadow-xl md:grid-cols-[0.9fr_1.1fr]">
+        <aside className="relative hidden flex-col justify-between bg-espresso p-9 text-cream md:flex">
+          <div>
+            <span className="block h-[3px] w-12 bg-saffron" />
+            <p className="mt-6 font-display text-4xl font-bold leading-tight">
+              Join the
+              <br />
+              <span className="italic text-saffron">artisan table.</span>
+            </p>
+          </div>
+          <p className="text-sm leading-7 text-cream/70">
+            Join PizzaHub and enjoy delicious food from local pizzerias —
+            as a customer, or as a vendor sharing your own menu.
+          </p>
+        </aside>
+
+        <div className="p-6 sm:p-10">
+        <div className="mb-7">
+          <p className="text-sm font-bold uppercase tracking-[0.2em] text-burnt-dark">
             PizzaHub
           </p>
 
-          <h1 className="mt-3 text-3xl font-bold text-gray-900">
+          <h1 className="mt-3 text-3xl font-bold text-espresso">
             Create your account
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             Join PizzaHub and enjoy delicious food.
           </p>
         </div>
@@ -111,7 +127,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="name"
-              className="mb-1.5 block text-sm font-medium text-gray-700"
+              className="mb-1.5 block text-sm font-medium text-cocoa"
             >
               Full Name
             </label>
@@ -125,14 +141,14 @@ export default function SignUpPage() {
               placeholder="Enter your full name"
               required
               autoComplete="name"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-lg border border-latte-deep bg-cream px-4 py-3 text-espresso outline-none transition focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
             />
           </div>
 
           <div>
             <label
               htmlFor="email"
-              className="mb-1.5 block text-sm font-medium text-gray-700"
+              className="mb-1.5 block text-sm font-medium text-cocoa"
             >
               Email Address
             </label>
@@ -146,14 +162,14 @@ export default function SignUpPage() {
               placeholder="you@example.com"
               required
               autoComplete="email"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-lg border border-latte-deep bg-cream px-4 py-3 text-espresso outline-none transition focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
             />
           </div>
 
           <div>
             <label
               htmlFor="password"
-              className="mb-1.5 block text-sm font-medium text-gray-700"
+              className="mb-1.5 block text-sm font-medium text-cocoa"
             >
               Password
             </label>
@@ -168,10 +184,10 @@ export default function SignUpPage() {
               minLength={6}
               required
               autoComplete="new-password"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-lg border border-latte-deep bg-cream px-4 py-3 text-espresso outline-none transition focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
             />
 
-            <p className="mt-1 text-xs text-gray-500">
+            <p className="mt-1 text-xs text-muted">
               Include at least one uppercase and one lowercase letter.
             </p>
           </div>
@@ -179,7 +195,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="role"
-              className="mb-1.5 block text-sm font-medium text-gray-700"
+              className="mb-1.5 block text-sm font-medium text-cocoa"
             >
               Register As
             </label>
@@ -189,7 +205,7 @@ export default function SignUpPage() {
               name="role"
               value={formData.role}
               onChange={handleChange}
-              className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-lg border border-latte-deep bg-parchment px-4 py-3 text-espresso outline-none focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
             >
               <option value="customer">Customer</option>
               <option value="vendor">Vendor</option>
@@ -199,7 +215,7 @@ export default function SignUpPage() {
           <div>
             <label
               htmlFor="image"
-              className="mb-1.5 block text-sm font-medium text-gray-700"
+              className="mb-1.5 block text-sm font-medium text-cocoa"
             >
               Profile Image URL (Optional)
             </label>
@@ -211,12 +227,12 @@ export default function SignUpPage() {
               value={formData.image}
               onChange={handleChange}
               placeholder="https://example.com/image.jpg"
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-gray-900 outline-none focus:border-red-500 focus:ring-2 focus:ring-red-100"
+              className="w-full rounded-lg border border-latte-deep bg-cream px-4 py-3 text-espresso outline-none transition focus:border-tomato focus:bg-parchment focus:ring-2 focus:ring-tomato-mist"
             />
           </div>
 
           {error && (
-            <p className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
+            <p className="rounded-lg bg-tomato-soft px-3 py-2 text-sm text-tomato-dark">
               {error}
             </p>
           )}
@@ -224,35 +240,36 @@ export default function SignUpPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-red-600 px-4 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-tomato px-4 py-3 font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Creating account..." : "Create Account"}
           </button>
         </form>
 
         <div className="my-5 flex items-center gap-3">
-          <div className="h-px flex-1 bg-gray-200" />
-          <span className="text-xs text-gray-400">OR</span>
-          <div className="h-px flex-1 bg-gray-200" />
+          <div className="h-px flex-1 bg-latte" />
+          <span className="text-xs text-muted-light">OR</span>
+          <div className="h-px flex-1 bg-latte" />
         </div>
 
         <button
           type="button"
           onClick={handleGoogleSignUp}
-          className="w-full rounded-lg border border-gray-300 px-4 py-3 font-medium text-gray-700 transition hover:bg-gray-50"
+          className="w-full rounded-lg border border-latte-deep px-4 py-3 font-medium text-cocoa transition hover:bg-cream"
         >
           Continue with Google
         </button>
 
-        <p className="mt-6 text-center text-sm text-gray-600">
+        <p className="mt-6 text-center text-sm text-cocoa">
           Already have an account?{" "}
           <Link
             href="/sign-in"
-            className="font-semibold text-red-600 hover:text-red-700"
+            className="font-semibold text-tomato hover:text-tomato-dark"
           >
             Sign in
           </Link>
         </p>
+        </div>
       </div>
     </main>
   );

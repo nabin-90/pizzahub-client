@@ -166,16 +166,16 @@ export default function ManageMenuItemsPage() {
       {/* Page Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-red-600">
+          <div className="mb-2 flex items-center gap-2 text-sm font-semibold text-tomato">
             <ShieldCheck size={18} />
             Admin Control
           </div>
 
-          <h1 className="text-2xl font-bold text-[#2b1c16] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-espresso sm:text-3xl">
             Menu Management
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             Review vendor submissions and manage menu item
             approvals.
           </p>
@@ -184,7 +184,7 @@ export default function ManageMenuItemsPage() {
         <button
           onClick={() => setRefreshKey((previous) => previous + 1)}
           disabled={loading || Boolean(actionId)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte bg-parchment px-4 py-2.5 text-sm font-semibold text-cocoa transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -195,14 +195,14 @@ export default function ManageMenuItemsPage() {
       </div>
 
       {/* Information */}
-      <div className="rounded-2xl border border-orange-100 bg-orange-50 p-4">
+      <div className="rounded-2xl border border-latte bg-burnt-soft p-4">
         <div className="flex gap-3">
-          <Clock3 className="mt-0.5 shrink-0 text-orange-600" size={20} />
+          <Clock3 className="mt-0.5 shrink-0 text-burnt-dark" size={20} />
           <div>
-            <h2 className="font-semibold text-[#2b1c16]">
+            <h2 className="font-semibold text-espresso">
               Review vendor submissions
             </h2>
-            <p className="mt-1 text-sm leading-6 text-gray-600">
+            <p className="mt-1 text-sm leading-6 text-cocoa">
               Only pending items can be approved or rejected.
               Approved items become available on the public menu.
               Vendor subscription limits are checked by the server.
@@ -219,8 +219,8 @@ export default function ManageMenuItemsPage() {
             onClick={() => setStatusFilter(filter.value)}
             className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
               statusFilter === filter.value
-                ? "bg-red-600 text-white shadow-sm"
-                : "border border-gray-200 bg-white text-gray-600 hover:border-red-300 hover:text-red-600"
+                ? "bg-tomato text-white shadow-sm"
+                : "border border-latte bg-parchment text-cocoa hover:border-tomato-light hover:text-tomato"
             }`}
           >
             {filter.label}
@@ -241,7 +241,7 @@ export default function ManageMenuItemsPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-tomato-line bg-tomato-soft px-4 py-3 text-sm text-tomato-dark"
         >
           {error}
         </div>
@@ -250,12 +250,12 @@ export default function ManageMenuItemsPage() {
       {/* Content Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-bold text-[#2b1c16]">
+          <h2 className="text-lg font-bold text-espresso">
             {filters.find((filter) => filter.value === statusFilter)?.label}
             {" "}Menu Items
           </h2>
           {!loading && (
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-sm text-muted">
               {items.length} item{items.length !== 1 ? "s" : ""} found
               {statusFilter === "pending"
                 ? ` · ${pendingCount} awaiting review`
@@ -271,13 +271,13 @@ export default function ManageMenuItemsPage() {
           {[1, 2, 3].map((number) => (
             <div
               key={number}
-              className="animate-pulse overflow-hidden rounded-2xl border border-gray-100 bg-white"
+              className="animate-pulse overflow-hidden rounded-2xl border border-sand bg-parchment"
             >
-              <div className="h-52 bg-gray-100" />
+              <div className="h-52 bg-sand" />
               <div className="space-y-3 p-5">
-                <div className="h-5 w-2/3 rounded bg-gray-100" />
-                <div className="h-4 w-full rounded bg-gray-100" />
-                <div className="h-4 w-1/2 rounded bg-gray-100" />
+                <div className="h-5 w-2/3 rounded bg-sand" />
+                <div className="h-4 w-full rounded bg-sand" />
+                <div className="h-4 w-1/2 rounded bg-sand" />
               </div>
             </div>
           ))}
@@ -286,16 +286,16 @@ export default function ManageMenuItemsPage() {
 
       {/* Empty State */}
       {!loading && !error && items.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+        <div className="rounded-2xl border border-dashed border-latte-deep bg-parchment px-6 py-16 text-center">
+          <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-burnt-soft text-burnt">
             <ImageIcon size={26} />
           </div>
 
-          <h3 className="text-lg font-bold text-[#2b1c16]">
+          <h3 className="text-lg font-bold text-espresso">
             No menu items found
           </h3>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             There are currently no items in this category.
           </p>
         </div>
@@ -314,10 +314,10 @@ export default function ManageMenuItemsPage() {
             return (
               <article
                 key={item._id}
-                className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm transition hover:shadow-md"
               >
                 {/* Image */}
-                <div className="relative h-52 bg-gray-100">
+                <div className="relative h-52 bg-sand">
                   {imageUrl ? (
                     <img
                       src={imageUrl}
@@ -325,7 +325,7 @@ export default function ManageMenuItemsPage() {
                       className="h-full w-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-full items-center justify-center text-gray-400">
+                    <div className="flex h-full items-center justify-center text-muted-light">
                       <ImageIcon size={40} />
                     </div>
                   )}
@@ -335,8 +335,8 @@ export default function ManageMenuItemsPage() {
                       item.status === "approved"
                         ? "bg-green-100 text-green-700"
                         : item.status === "rejected"
-                        ? "bg-red-100 text-red-700"
-                        : "bg-orange-100 text-orange-700"
+                        ? "bg-tomato-mist text-tomato-dark"
+                        : "bg-latte text-burnt-dark"
                     }`}
                   >
                     {item.status}
@@ -347,39 +347,39 @@ export default function ManageMenuItemsPage() {
                 <div className="space-y-4 p-5">
                   <div>
                     <div className="mb-2 flex items-start justify-between gap-3">
-                      <h3 className="text-lg font-bold text-[#2b1c16]">
+                      <h3 className="text-lg font-bold text-espresso">
                         {getItemName(item)}
                       </h3>
 
-                      <span className="shrink-0 font-bold text-red-600">
+                      <span className="shrink-0 font-bold text-tomato">
                         ৳{Number(item.price || 0).toLocaleString("en-BD")}
                       </span>
                     </div>
 
-                    <p className="text-sm text-gray-500">
+                    <p className="text-sm text-muted">
                       {item.category || "Uncategorized"}
                     </p>
                   </div>
 
-                  <p className="line-clamp-3 min-h-[60px] text-sm leading-5 text-gray-600">
+                  <p className="line-clamp-3 min-h-[60px] text-sm leading-5 text-cocoa">
                     {item.description || "No description provided."}
                   </p>
 
-                  <div className="space-y-2 border-t border-gray-100 pt-3 text-sm text-gray-500">
+                  <div className="space-y-2 border-t border-sand pt-3 text-sm text-muted">
                     <p className="flex items-center gap-2">
                       <MapPin size={15} className="shrink-0" />
                       {item.location || "Location not provided"}
                     </p>
 
                     <p className="break-all">
-                      <span className="font-medium text-gray-700">
+                      <span className="font-medium text-cocoa">
                         Vendor ID:
                       </span>{" "}
                       {String(item.vendorId || "Unavailable")}
                     </p>
 
                     <p>
-                      <span className="font-medium text-gray-700">
+                      <span className="font-medium text-cocoa">
                         Submitted:
                       </span>{" "}
                       {formatDate(item.createdAt)}
@@ -389,7 +389,7 @@ export default function ManageMenuItemsPage() {
                   {/* Rejection Reason */}
                   {item.status === "rejected" &&
                     item.rejectionReason && (
-                      <div className="rounded-lg bg-red-50 p-3 text-sm text-red-700">
+                      <div className="rounded-lg bg-tomato-soft p-3 text-sm text-tomato-dark">
                         <span className="font-semibold">
                           Rejection reason:
                         </span>{" "}
@@ -399,7 +399,7 @@ export default function ManageMenuItemsPage() {
 
                   {/* Review Actions */}
                   {isPending && (
-                    <div className="space-y-3 border-t border-gray-100 pt-4">
+                    <div className="space-y-3 border-t border-sand pt-4">
                       <textarea
                         rows={2}
                         value={rejectionReasons[item._id] || ""}
@@ -412,7 +412,7 @@ export default function ManageMenuItemsPage() {
                         maxLength={500}
                         placeholder="Rejection reason (optional)"
                         disabled={Boolean(actionId)}
-                        className="w-full resize-none rounded-xl border border-gray-200 px-3 py-2.5 text-sm outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100 disabled:bg-gray-50"
+                        className="w-full resize-none rounded-xl border border-latte px-3 py-2.5 text-sm outline-none transition focus:border-tomato-mid focus:ring-2 focus:ring-tomato-mist disabled:bg-cream"
                       />
 
                       <div className="grid grid-cols-2 gap-3">
@@ -432,7 +432,7 @@ export default function ManageMenuItemsPage() {
                             handleReview(item._id, "rejected")
                           }
                           disabled={Boolean(actionId)}
-                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                          className="inline-flex items-center justify-center gap-2 rounded-xl bg-tomato px-3 py-2.5 text-sm font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-50"
                         >
                           <X size={17} />
                           Reject

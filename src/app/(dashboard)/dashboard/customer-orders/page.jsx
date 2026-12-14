@@ -16,14 +16,15 @@ import {
 } from "lucide-react";
 import { toast, Toaster } from "react-hot-toast";
 import { getTokenFromClient } from "@/app/lib/getTokenFromClient";
+import OrderTimeline from "@/app/components/OrderTimeline";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
 const statusStyles = {
-  pending: "bg-amber-100 text-amber-700",
+  pending: "bg-saffron-mist text-saffron-dark",
   accepted: "bg-green-100 text-green-700",
-  rejected: "bg-red-100 text-red-700",
-  cancelled: "bg-gray-100 text-gray-700",
+  rejected: "bg-tomato-mist text-tomato-dark",
+  cancelled: "bg-sand text-cocoa",
 };
 
 const statusIcons = {
@@ -161,20 +162,31 @@ export default function CustomerOrdersPage() {
 
   return (
     <div className="mx-auto w-full max-w-7xl space-y-7 p-4 sm:p-6 lg:p-8">
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: "#29231f",
+            color: "#f6efe3",
+            border: "1px solid #e8b95f",
+            borderRadius: "10px",
+            fontSize: "14px",
+          },
+        }}
+      />
 
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="mb-2 text-sm font-semibold text-red-600">
+          <p className="mb-2 text-sm font-semibold text-tomato">
             Vendor Dashboard
           </p>
 
-          <h1 className="text-2xl font-bold text-[#2b1c16] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-espresso sm:text-3xl">
             Customer Orders
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             View incoming customer orders and manage their status.
           </p>
         </div>
@@ -182,7 +194,7 @@ export default function CustomerOrdersPage() {
         <button
           onClick={() => fetchOrders(true)}
           disabled={loading || refreshing || Boolean(processingOrderId)}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte bg-parchment px-4 py-2.5 text-sm font-semibold text-cocoa transition hover:bg-cream disabled:opacity-50"
         >
           <RefreshCw size={16} className={refreshing ? "animate-spin" : ""} />
           Refresh Orders
@@ -196,13 +208,13 @@ export default function CustomerOrdersPage() {
             label: "Total Orders",
             value: counts.all,
             icon: ClipboardList,
-            color: "text-gray-700",
+            color: "text-cocoa",
           },
           {
             label: "Pending",
             value: counts.pending,
             icon: Clock3,
-            color: "text-amber-600",
+            color: "text-saffron-dark",
           },
           {
             label: "Accepted",
@@ -214,7 +226,7 @@ export default function CustomerOrdersPage() {
             label: "Rejected",
             value: counts.rejected,
             icon: XCircle,
-            color: "text-red-600",
+            color: "text-tomato",
           },
         ].map((stat) => {
           const Icon = stat.icon;
@@ -222,14 +234,14 @@ export default function CustomerOrdersPage() {
           return (
             <div
               key={stat.label}
-              className="rounded-2xl border border-gray-100 bg-white p-4 shadow-sm"
+              className="rounded-2xl border border-sand bg-parchment p-4 shadow-sm"
             >
               <div className="flex items-center justify-between">
-                <p className="text-sm text-gray-500">{stat.label}</p>
+                <p className="text-sm text-muted">{stat.label}</p>
                 <Icon size={19} className={stat.color} />
               </div>
 
-              <p className="mt-3 text-2xl font-bold text-[#2b1c16]">
+              <p className="mt-3 text-2xl font-bold text-espresso">
                 {loading ? "—" : stat.value}
               </p>
             </div>
@@ -238,16 +250,16 @@ export default function CustomerOrdersPage() {
       </div>
 
       {/* Information */}
-      <div className="rounded-2xl border border-orange-100 bg-orange-50 p-4">
+      <div className="rounded-2xl border border-latte bg-burnt-soft p-4">
         <div className="flex items-start gap-3">
-          <Clock3 className="mt-0.5 shrink-0 text-orange-600" size={20} />
+          <Clock3 className="mt-0.5 shrink-0 text-burnt-dark" size={20} />
 
           <div>
-            <h2 className="font-semibold text-[#2b1c16]">
+            <h2 className="font-semibold text-espresso">
               Manage incoming orders
             </h2>
 
-            <p className="mt-1 text-sm leading-6 text-gray-600">
+            <p className="mt-1 text-sm leading-6 text-cocoa">
               You can accept or reject only Pending orders. Once an order is
               processed, its status cannot be changed.
             </p>
@@ -263,8 +275,8 @@ export default function CustomerOrdersPage() {
             onClick={() => setFilter(item.value)}
             className={`rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
               filter === item.value
-                ? "bg-red-600 text-white"
-                : "border border-gray-200 bg-white text-gray-600 hover:border-red-300"
+                ? "bg-tomato text-white"
+                : "border border-latte bg-parchment text-cocoa hover:border-tomato-light"
             }`}
           >
             {item.label}
@@ -280,7 +292,7 @@ export default function CustomerOrdersPage() {
       {error && (
         <div
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="rounded-xl border border-tomato-line bg-tomato-soft px-4 py-3 text-sm text-tomato-dark"
         >
           {error}
         </div>
@@ -292,12 +304,12 @@ export default function CustomerOrdersPage() {
           {[1, 2, 3, 4].map((number) => (
             <div
               key={number}
-              className="animate-pulse rounded-2xl border border-gray-100 bg-white p-5"
+              className="animate-pulse rounded-2xl border border-sand bg-parchment p-5"
             >
-              <div className="h-5 w-1/2 rounded bg-gray-100" />
-              <div className="mt-5 h-24 rounded-xl bg-gray-100" />
-              <div className="mt-4 h-4 w-full rounded bg-gray-100" />
-              <div className="mt-3 h-4 w-2/3 rounded bg-gray-100" />
+              <div className="h-5 w-1/2 rounded bg-sand" />
+              <div className="mt-5 h-24 rounded-xl bg-sand" />
+              <div className="mt-4 h-4 w-full rounded bg-sand" />
+              <div className="mt-3 h-4 w-2/3 rounded bg-sand" />
             </div>
           ))}
         </div>
@@ -305,16 +317,16 @@ export default function CustomerOrdersPage() {
 
       {/* Empty state */}
       {!loading && !error && filteredOrders.length === 0 && (
-        <div className="rounded-2xl border border-dashed border-gray-300 bg-white px-6 py-16 text-center">
-          <ClipboardList size={38} className="mx-auto mb-4 text-orange-500" />
+        <div className="rounded-2xl border border-dashed border-latte-deep bg-parchment px-6 py-16 text-center">
+          <ClipboardList size={38} className="mx-auto mb-4 text-burnt" />
 
-          <h2 className="text-lg font-bold text-[#2b1c16]">
+          <h2 className="text-lg font-bold text-espresso">
             {orders.length === 0
               ? "No customer orders yet"
               : "No orders in this category"}
           </h2>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             {orders.length === 0
               ? "New orders from customers will appear here."
               : "Try selecting another order status."}
@@ -339,16 +351,16 @@ export default function CustomerOrdersPage() {
             return (
               <article
                 key={order._id}
-                className="overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl border border-sand bg-parchment shadow-sm transition hover:shadow-md"
               >
                 {/* Order header */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-gray-100 p-5">
+                <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sand p-5">
                   <div>
-                    <p className="text-xs font-medium uppercase tracking-wide text-gray-400">
+                    <p className="text-xs font-medium uppercase tracking-wide text-muted-light">
                       Order ID
                     </p>
 
-                    <p className="mt-1 text-sm font-semibold text-[#2b1c16]">
+                    <p className="mt-1 text-sm font-semibold text-espresso">
                       #{order._id.slice(-8)}
                     </p>
                   </div>
@@ -373,17 +385,17 @@ export default function CustomerOrdersPage() {
                         className="h-12 w-12 rounded-full object-cover"
                       />
                     ) : (
-                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-orange-50 text-orange-600">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-full bg-burnt-soft text-burnt-dark">
                         <UserRound size={22} />
                       </div>
                     )}
 
                     <div className="min-w-0">
-                      <h3 className="font-bold text-[#2b1c16]">
+                      <h3 className="font-bold text-espresso">
                         {customer?.name || "Customer"}
                       </h3>
 
-                      <p className="flex items-center gap-1 break-all text-sm text-gray-500">
+                      <p className="flex items-center gap-1 break-all text-sm text-muted">
                         <Mail size={13} className="shrink-0" />
                         {customer?.email || "Email unavailable"}
                       </p>
@@ -391,7 +403,7 @@ export default function CustomerOrdersPage() {
                   </div>
 
                   {/* Ordered item */}
-                  <div className="flex gap-4 rounded-xl bg-gray-50 p-3">
+                  <div className="flex gap-4 rounded-xl bg-cream p-3">
                     {imageUrl ? (
                       <img
                         src={imageUrl}
@@ -399,23 +411,23 @@ export default function CustomerOrdersPage() {
                         className="h-24 w-24 shrink-0 rounded-lg object-cover"
                       />
                     ) : (
-                      <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-400">
+                      <div className="flex h-24 w-24 shrink-0 items-center justify-center rounded-lg bg-sand text-muted-light">
                         <ImageIcon size={30} />
                       </div>
                     )}
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-xs text-gray-400">Ordered Item</p>
+                      <p className="text-xs text-muted-light">Ordered Item</p>
 
-                      <h3 className="mt-1 font-bold text-[#2b1c16]">
+                      <h3 className="mt-1 font-bold text-espresso">
                         {item?.itemName || "Item unavailable"}
                       </h3>
 
-                      <p className="mt-1 text-xs text-gray-500">
+                      <p className="mt-1 text-xs text-muted">
                         {item?.category || "Category unavailable"}
                       </p>
 
-                      <p className="mt-2 font-bold text-red-600">
+                      <p className="mt-2 font-bold text-tomato">
                         ৳{Number(item?.price || 0).toLocaleString("en-BD")}
                       </p>
                     </div>
@@ -424,55 +436,58 @@ export default function CustomerOrdersPage() {
                   {/* Delivery information */}
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div>
-                      <p className="flex items-center gap-2 text-xs font-semibold text-gray-400">
+                      <p className="flex items-center gap-2 text-xs font-semibold text-muted-light">
                         <CalendarDays size={15} />
                         DELIVERY DATE
                       </p>
 
-                      <p className="mt-2 text-sm font-semibold text-gray-700">
+                      <p className="mt-2 text-sm font-semibold text-cocoa">
                         {formatDate(order.deliveryDate)}
                       </p>
                     </div>
 
                     <div>
-                      <p className="flex items-center gap-2 text-xs font-semibold text-gray-400">
+                      <p className="flex items-center gap-2 text-xs font-semibold text-muted-light">
                         <Package size={15} />
                         ORDER PLACED
                       </p>
 
-                      <p className="mt-2 text-sm font-semibold text-gray-700">
+                      <p className="mt-2 text-sm font-semibold text-cocoa">
                         {formatDate(order.createdAt)}
                       </p>
                     </div>
                   </div>
 
                   <div>
-                    <p className="flex items-center gap-2 text-xs font-semibold text-gray-400">
+                    <p className="flex items-center gap-2 text-xs font-semibold text-muted-light">
                       <MapPin size={15} />
                       DELIVERY ADDRESS
                     </p>
 
-                    <p className="mt-2 text-sm leading-6 text-gray-700">
+                    <p className="mt-2 text-sm leading-6 text-cocoa">
                       {order.deliveryAddress || "Address unavailable"}
                     </p>
                   </div>
 
                   {/* Customer message */}
-                  <div className="rounded-xl border border-gray-100 p-3">
-                    <p className="text-xs font-semibold text-gray-400">
+                  <div className="rounded-xl border border-sand p-3">
+                    <p className="text-xs font-semibold text-muted-light">
                       CUSTOMER MESSAGE
                     </p>
 
-                    <p className="mt-2 text-sm leading-6 text-gray-600">
+                    <p className="mt-2 text-sm leading-6 text-cocoa">
                       {order.message?.trim()
                         ? order.message
                         : "No additional instructions."}
                     </p>
                   </div>
 
+                  {/* Order Status Timeline */}
+                  <OrderTimeline order={order} />
+
                   {/* Accept / Reject / Order Status Message */}
                   {status === "pending" ? (
-                    <div className="grid grid-cols-2 gap-3 border-t border-gray-100 pt-4">
+                    <div className="grid grid-cols-2 gap-3 border-t border-sand pt-4">
                       <button
                         onClick={() => handleOrderAction(order, "accepted")}
                         disabled={Boolean(processingOrderId)}
@@ -485,7 +500,7 @@ export default function CustomerOrdersPage() {
                       <button
                         onClick={() => handleOrderAction(order, "rejected")}
                         disabled={Boolean(processingOrderId)}
-                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-4 py-3 text-sm font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-50"
+                        className="inline-flex items-center justify-center gap-2 rounded-xl bg-tomato px-4 py-3 text-sm font-semibold text-white transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-50"
                       >
                         <XCircle size={17} />
                         Reject Order
@@ -495,12 +510,12 @@ export default function CustomerOrdersPage() {
                     <div
                       className={`rounded-xl border p-3 text-center text-sm font-medium ${
                         status === "cancelled"
-                          ? "border-orange-100 bg-orange-50 text-orange-700"
+                          ? "border-latte bg-burnt-soft text-burnt-dark"
                           : status === "accepted"
                             ? "border-green-100 bg-green-50 text-green-700"
                             : status === "rejected"
-                              ? "border-red-100 bg-red-50 text-red-700"
-                              : "border-gray-100 bg-gray-50 text-gray-500"
+                              ? "border-tomato-mist bg-tomato-soft text-tomato-dark"
+                              : "border-sand bg-cream text-muted"
                       }`}
                     >
                       {status === "cancelled"

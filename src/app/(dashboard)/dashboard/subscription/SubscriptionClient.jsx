@@ -150,9 +150,9 @@ export default function SubscriptionPage() {
     return (
       <div className="flex min-h-[60vh] items-center justify-center">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-red-500 border-t-transparent" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-tomato border-t-transparent" />
 
-          <p className="mt-4 text-sm text-gray-500">
+          <p className="mt-4 text-sm text-muted">
             Loading subscription details...
           </p>
         </div>
@@ -165,15 +165,15 @@ export default function SubscriptionPage() {
       {/* Header */}
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <p className="mb-2 text-sm font-semibold text-red-600">
+          <p className="mb-2 text-sm font-semibold text-tomato">
             Vendor Dashboard
           </p>
 
-          <h1 className="text-2xl font-bold text-[#2b1c16] sm:text-3xl">
+          <h1 className="text-2xl font-bold text-espresso sm:text-3xl">
             Subscription & Billing
           </h1>
 
-          <p className="mt-2 text-sm text-gray-500">
+          <p className="mt-2 text-sm text-muted">
             Manage your PizzaHub subscription and Premium benefits.
           </p>
         </div>
@@ -182,7 +182,7 @@ export default function SubscriptionPage() {
           type="button"
           onClick={() => fetchSubscription(true)}
           disabled={refreshing || cancelling}
-          className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+          className="inline-flex items-center justify-center gap-2 rounded-xl border border-latte bg-parchment px-4 py-2.5 text-sm font-semibold text-cocoa transition hover:bg-cream disabled:opacity-50"
         >
           <RefreshCw
             size={16}
@@ -196,7 +196,7 @@ export default function SubscriptionPage() {
       {error && (
         <div
           role="alert"
-          className="flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+          className="flex items-start gap-2 rounded-xl border border-tomato-line bg-tomato-soft px-4 py-3 text-sm text-tomato-dark"
         >
           <AlertCircle size={18} className="mt-0.5 shrink-0" />
           {error}
@@ -214,15 +214,15 @@ export default function SubscriptionPage() {
       )}
 
       {/* Current Subscription */}
-      <section className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm">
-        <div className="border-b border-orange-100 p-6 sm:p-8">
+      <section className="overflow-hidden rounded-3xl border border-latte bg-parchment shadow-sm">
+        <div className="border-b border-latte p-6 sm:p-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-4">
               <div
                 className={`flex h-14 w-14 items-center justify-center rounded-2xl ${
                   isPremium
-                    ? "bg-amber-100 text-amber-600"
-                    : "bg-gray-100 text-gray-500"
+                    ? "bg-saffron-mist text-saffron-dark"
+                    : "bg-sand text-muted"
                 }`}
               >
                 {isPremium ? (
@@ -233,11 +233,11 @@ export default function SubscriptionPage() {
               </div>
 
               <div>
-                <p className="text-sm text-gray-500">
+                <p className="text-sm text-muted">
                   Your Current Plan
                 </p>
 
-                <h2 className="text-2xl font-extrabold capitalize text-[#2b1c16]">
+                <h2 className="text-2xl font-extrabold capitalize text-espresso">
                   {subscription?.plan || "Free"} Plan
                 </h2>
               </div>
@@ -247,7 +247,7 @@ export default function SubscriptionPage() {
               className={`inline-flex w-fit items-center gap-2 rounded-full px-4 py-2 text-sm font-bold ${
                 isPremium
                   ? "bg-green-100 text-green-700"
-                  : "bg-gray-100 text-gray-700"
+                  : "bg-sand text-cocoa"
               }`}
             >
               <CheckCircle2 size={16} />
@@ -258,11 +258,11 @@ export default function SubscriptionPage() {
 
         <div className="grid gap-6 p-6 sm:grid-cols-2 sm:p-8">
           <div>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               Subscription Status
             </p>
 
-            <p className="mt-2 font-semibold capitalize text-[#2b1c16]">
+            <p className="mt-2 font-semibold capitalize text-espresso">
               {subscription?.status
                 ? subscription.status.replaceAll("_", " ")
                 : "No active subscription"}
@@ -270,20 +270,20 @@ export default function SubscriptionPage() {
           </div>
 
           <div>
-            <p className="text-sm text-gray-500">
+            <p className="text-sm text-muted">
               {isCancellationScheduled
                 ? "Premium Access Until"
                 : "Current Period Ends"}
             </p>
 
-            <p className="mt-2 font-semibold text-[#2b1c16]">
+            <p className="mt-2 font-semibold text-espresso">
               {formatDate(subscription?.expiresAt)}
             </p>
           </div>
         </div>
 
         {isCancellationScheduled && (
-          <div className="mx-6 mb-6 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800 sm:mx-8">
+          <div className="mx-6 mb-6 rounded-xl border border-saffron-line bg-saffron-soft p-4 text-sm text-saffron-dark sm:mx-8">
             <p className="font-bold">
               Cancellation scheduled
             </p>
@@ -302,39 +302,39 @@ export default function SubscriptionPage() {
       {/* Plan Cards */}
       <section>
         <div className="mb-5">
-          <h2 className="text-xl font-bold text-[#2b1c16]">
+          <h2 className="text-xl font-bold text-espresso">
             Available Plans
           </h2>
 
-          <p className="mt-1 text-sm text-gray-500">
+          <p className="mt-1 text-sm text-muted">
             Choose the plan that works best for your restaurant.
           </p>
         </div>
 
         <div className="grid gap-6 md:grid-cols-2">
           {/* Free Plan */}
-          <div className="flex flex-col rounded-3xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+          <div className="flex flex-col rounded-3xl border border-latte bg-parchment p-6 shadow-sm sm:p-8">
             <div>
-              <h3 className="text-xl font-bold text-[#2b1c16]">
+              <h3 className="text-xl font-bold text-espresso">
                 Free Plan
               </h3>
 
               <div className="mt-4 flex items-end gap-2">
-                <span className="text-4xl font-extrabold text-[#2b1c16]">
+                <span className="text-4xl font-extrabold text-espresso">
                   $0
                 </span>
 
-                <span className="pb-1 text-sm text-gray-500">
+                <span className="pb-1 text-sm text-muted">
                   / forever
                 </span>
               </div>
 
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-muted">
                 Get started with the essential vendor features.
               </p>
             </div>
 
-            <div className="my-7 space-y-4 text-sm text-gray-700">
+            <div className="my-7 space-y-4 text-sm text-cocoa">
               <p className="flex items-center gap-3">
                 <CheckCircle2 size={18} className="text-green-600" />
                 Up to 3 active menu items
@@ -351,7 +351,7 @@ export default function SubscriptionPage() {
               </p>
             </div>
 
-            <div className="mt-auto rounded-xl bg-gray-100 px-4 py-3 text-center text-sm font-semibold text-gray-600">
+            <div className="mt-auto rounded-xl bg-sand px-4 py-3 text-center text-sm font-semibold text-cocoa">
               {isPremium
                 ? "Available after Premium ends"
                 : "Your current plan"}
@@ -359,32 +359,32 @@ export default function SubscriptionPage() {
           </div>
 
           {/* Premium Plan */}
-          <div className="relative flex flex-col rounded-3xl border-2 border-red-500 bg-white p-6 shadow-lg shadow-red-100 sm:p-8">
-            <div className="absolute right-5 top-5 rounded-full bg-red-100 px-3 py-1 text-xs font-bold text-red-600">
+          <div className="relative flex flex-col rounded-xl border-2 border-tomato bg-parchment p-6 shadow-lg shadow-tomato-mist/70 sm:p-8">
+            <div className="absolute right-5 top-5 rounded-full bg-saffron px-3 py-1 text-xs font-bold text-espresso">
               PREMIUM
             </div>
 
             <div>
-              <h3 className="text-xl font-bold text-[#2b1c16]">
+              <h3 className="text-xl font-bold text-espresso">
                 Premium Plan
               </h3>
 
               <div className="mt-4 flex items-end gap-2">
-                <span className="text-4xl font-extrabold text-red-600">
+                <span className="text-4xl font-extrabold text-tomato">
                   $5
                 </span>
 
-                <span className="pb-1 text-sm text-gray-500">
+                <span className="pb-1 text-sm text-muted">
                   / month
                 </span>
               </div>
 
-              <p className="mt-3 text-sm text-gray-500">
+              <p className="mt-3 text-sm text-muted">
                 Grow your restaurant with more visibility and flexibility.
               </p>
             </div>
 
-            <div className="my-7 space-y-4 text-sm text-gray-700">
+            <div className="my-7 space-y-4 text-sm text-cocoa">
               <p className="flex items-center gap-3">
                 <CheckCircle2 size={18} className="text-green-600" />
                 Unlimited active menu items
@@ -414,14 +414,14 @@ export default function SubscriptionPage() {
                 >
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-5 py-3.5 text-sm font-bold text-white transition hover:bg-red-700"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-tomato px-5 py-3.5 text-sm font-bold text-white transition hover:bg-tomato-dark"
                   >
                     <Crown size={18} />
                     Upgrade to Premium
                   </button>
                 </form>
               ) : isCancellationScheduled ? (
-                <div className="rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-center text-sm font-semibold text-amber-800">
+                <div className="rounded-xl border border-saffron-line bg-saffron-soft px-4 py-3 text-center text-sm font-semibold text-saffron-dark">
                   Cancellation already scheduled
                 </div>
               ) : (
@@ -441,7 +441,7 @@ export default function SubscriptionPage() {
                       cancelling ||
                       !subscription?.canCancel
                     }
-                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-5 py-3 text-sm font-semibold text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl border border-tomato-line px-5 py-3 text-sm font-semibold text-tomato transition hover:bg-tomato-soft disabled:cursor-not-allowed disabled:opacity-50"
                   >
                     <XCircle size={17} />
                     {cancelling
@@ -456,7 +456,7 @@ export default function SubscriptionPage() {
       </section>
 
       {/* Security Note */}
-      <div className="flex items-start gap-3 rounded-2xl border border-blue-100 bg-blue-50 p-5 text-sm text-blue-800">
+      <div className="flex items-start gap-3 rounded-2xl border border-latte bg-burnt-soft p-5 text-sm text-espresso">
         <ShieldCheck size={21} className="mt-0.5 shrink-0" />
 
         <p>
@@ -466,11 +466,11 @@ export default function SubscriptionPage() {
         </p>
       </div>
 
-      <div className="text-center text-sm text-gray-500">
+      <div className="text-center text-sm text-muted">
         Need help?{" "}
         <Link
           href="/dashboard/profile-settings"
-          className="font-semibold text-red-600 hover:underline"
+          className="font-semibold text-tomato hover:underline"
         >
           Visit Profile Settings
         </Link>

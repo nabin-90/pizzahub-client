@@ -18,9 +18,11 @@ import {
   LogOut,
   Menu,
   X,
+  Home,
 } from "lucide-react";
 
 import { authClient } from "@/app/lib/auth-client";
+import ThemeToggle from "@/app/components/ThemeToggle";
 
 // Supported account roles
 const VALID_ROLES = ["customer", "vendor", "admin"];
@@ -84,6 +86,12 @@ const getAllowedRoles = (pathname) => {
 
 // Role-based navigation
 const getNavigationItems = (role) => {
+  const home = {
+    name: "Home",
+    href: "/",
+    icon: Home,
+  };
+
   const overview = {
     name: "Overview",
     href: "/dashboard",
@@ -146,15 +154,15 @@ const getNavigationItems = (role) => {
   ];
 
   if (role === "customer") {
-    return [overview, ...customerLinks, profile];
+    return [home, overview, ...customerLinks, profile];
   }
 
   if (role === "vendor") {
-    return [overview, ...vendorLinks, profile];
+    return [home, overview, ...vendorLinks, profile];
   }
 
   if (role === "admin") {
-    return [overview, ...adminLinks, profile];
+    return [home, overview, ...adminLinks, profile];
   }
 
   return [];
@@ -254,10 +262,12 @@ export default function DashboardLayout({ children }) {
           onClick={() => {
             if (isMobile) setMobileOpen(false);
           }}
-          className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium transition ${
+          className={`flex items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium transition ${
             isActive
-              ? "bg-red-600 text-white shadow-lg shadow-red-600/20"
-              : "text-gray-600 hover:bg-orange-50 hover:text-red-600"
+              ? "bg-saffron font-bold text-espresso shadow-md"
+              : isMobile
+                ? "text-cocoa hover:bg-burnt-soft hover:text-tomato"
+                : "text-cream/70 hover:bg-white/10 hover:text-cream"
           }`}
         >
           <Icon className="h-5 w-5" />
@@ -275,11 +285,11 @@ export default function DashboardLayout({ children }) {
     !hasAccess
   ) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-[#fff8ef]">
+      <div className="flex min-h-screen items-center justify-center bg-cream">
         <div className="text-center">
-          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-red-500 border-t-transparent" />
+          <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-tomato border-t-transparent" />
 
-          <p className="mt-4 text-sm text-gray-600">
+          <p className="mt-4 text-sm text-cocoa">
             Verifying your account...
           </p>
         </div>
@@ -288,24 +298,24 @@ export default function DashboardLayout({ children }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#fff8ef]">
+    <div className="flex min-h-screen bg-cream">
 
       {/* Desktop Sidebar */}
-      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r border-orange-100 bg-white lg:flex">
+      <aside className="sticky top-0 hidden h-screen w-72 shrink-0 flex-col border-r-[3px] border-saffron bg-espresso lg:flex">
 
         {/* Logo */}
-        <div className="border-b border-orange-100 px-6 py-6">
+        <div className="border-b border-white/10 px-6 py-6">
           <Link href="/dashboard" className="flex items-center gap-3">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-600 text-white">
+            <span className="flex h-11 w-11 items-center justify-center rounded-lg bg-saffron text-espresso">
               <Pizza className="h-6 w-6" />
             </span>
 
             <div>
-              <h1 className="text-xl font-extrabold text-gray-900">
-                Pizza<span className="text-red-600">Hub</span>
+              <h1 className="font-display text-[22px] font-bold leading-none text-cream">
+                Pizza<span className="italic text-saffron">Hub</span>
               </h1>
 
-              <p className="text-xs text-gray-500">
+              <p className="mt-1.5 text-[10px] font-bold uppercase tracking-[0.18em] text-cream/50">
                 {role.charAt(0).toUpperCase() + role.slice(1)} Dashboard
               </p>
             </div>
@@ -314,19 +324,19 @@ export default function DashboardLayout({ children }) {
 
         {/* Navigation */}
         <div className="flex-1 overflow-y-auto px-4 py-6">
-          <p className="mb-4 px-4 text-xs font-semibold uppercase tracking-widest text-gray-400">
+          <p className="mb-4 px-4 text-xs font-semibold uppercase tracking-[0.2em] text-cream/40">
             Main Menu
           </p>
 
-          <nav className="space-y-2">
+          <nav className="space-y-1.5">
             {renderNavItems()}
           </nav>
         </div>
 
         {/* User Profile */}
-        <div className="border-t border-orange-100 p-4">
-          <div className="flex items-center gap-3 rounded-xl bg-orange-50 p-3">
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-red-100 text-sm font-bold text-red-700">
+        <div className="border-t border-white/10 p-4">
+          <div className="flex items-center gap-3 rounded-lg bg-white/10 p-3 ring-1 ring-white/10">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-saffron text-sm font-bold text-espresso">
               {user.image && !imageError ? (
                 <img
                   src={user.image}
@@ -340,21 +350,28 @@ export default function DashboardLayout({ children }) {
             </div>
 
             <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold text-gray-900">
+              <p className="truncate text-sm font-semibold text-cream">
                 {user.name || "User"}
               </p>
 
-              <p className="text-xs capitalize text-red-600">
+              <p className="text-xs capitalize text-saffron">
                 {role}
               </p>
             </div>
+          </div>
+
+          <div className="mt-3 flex items-center justify-between rounded-lg px-1 py-1">
+            <span className="text-sm font-medium text-cream/80">
+              Appearance
+            </span>
+            <ThemeToggle />
           </div>
 
           <button
             type="button"
             onClick={handleLogout}
             disabled={logoutLoading}
-            className="mt-3 flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50"
+            className="mt-3 flex w-full items-center gap-3 rounded-lg px-4 py-3 text-sm font-medium text-cream/80 transition hover:bg-white/10 hover:text-saffron disabled:opacity-50"
           >
             <LogOut className="h-5 w-5" />
 
@@ -362,7 +379,7 @@ export default function DashboardLayout({ children }) {
           </button>
 
           {logoutError && (
-            <p className="mt-2 px-2 text-xs text-red-600">
+            <p className="mt-2 px-2 text-xs text-tomato-light">
               {logoutError}
             </p>
           )}
@@ -373,41 +390,44 @@ export default function DashboardLayout({ children }) {
       <div className="flex min-w-0 flex-1 flex-col">
 
         {/* Mobile Header */}
-        <header className="sticky top-0 z-40 border-b border-orange-100 bg-white px-4 py-3 lg:hidden">
+        <header className="sticky top-0 z-40 border-b border-latte bg-parchment px-4 py-3 shadow-[0_2px_0_0_var(--color-saffron)] lg:hidden">
           <div className="flex items-center justify-between">
             <Link href="/dashboard" className="flex items-center gap-2">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-red-600 text-white">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-espresso text-saffron">
                 <Pizza className="h-5 w-5" />
               </span>
 
-              <span className="text-lg font-extrabold text-gray-900">
-                Pizza<span className="text-red-600">Hub</span>
+              <span className="font-display text-xl font-bold text-espresso">
+                Pizza<span className="italic text-tomato">Hub</span>
               </span>
             </Link>
 
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="rounded-lg p-2 text-gray-700 hover:bg-orange-50"
-              aria-label="Toggle dashboard navigation"
-              aria-expanded={mobileOpen}
-            >
-              {mobileOpen ? (
-                <X className="h-6 w-6" />
-              ) : (
-                <Menu className="h-6 w-6" />
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <ThemeToggle />
+              <button
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="rounded-lg p-2 text-cocoa hover:bg-burnt-soft"
+                aria-label="Toggle dashboard navigation"
+                aria-expanded={mobileOpen}
+              >
+                {mobileOpen ? (
+                  <X className="h-6 w-6" />
+                ) : (
+                  <Menu className="h-6 w-6" />
+                )}
+              </button>
+            </div>
           </div>
 
           {mobileOpen && (
-            <div className="mt-4 space-y-3 border-t border-orange-100 pt-4">
+            <div className="mt-4 space-y-3 border-t border-latte pt-4">
               <nav className="space-y-2">
                 {renderNavItems(true)}
               </nav>
 
-              <div className="flex items-center gap-3 rounded-xl bg-orange-50 p-3">
-                <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-red-100 font-bold text-red-700">
+              <div className="flex items-center gap-3 rounded-xl bg-burnt-soft p-3">
+                <div className="flex h-10 w-10 items-center justify-center overflow-hidden rounded-full bg-tomato-mist font-bold text-tomato-dark">
                   {user.image && !imageError ? (
                     <img
                       src={user.image}
@@ -421,11 +441,11 @@ export default function DashboardLayout({ children }) {
                 </div>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-semibold text-gray-900">
+                  <p className="truncate text-sm font-semibold text-espresso">
                     {user.name}
                   </p>
 
-                  <p className="text-xs capitalize text-red-600">
+                  <p className="text-xs capitalize text-tomato">
                     {role}
                   </p>
                 </div>
@@ -435,7 +455,7 @@ export default function DashboardLayout({ children }) {
                 type="button"
                 onClick={handleLogout}
                 disabled={logoutLoading}
-                className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-red-600 hover:bg-red-50"
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-tomato hover:bg-tomato-soft"
               >
                 <LogOut className="h-5 w-5" />
                 {logoutLoading ? "Logging out..." : "Logout"}

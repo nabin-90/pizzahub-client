@@ -33,7 +33,7 @@ const categories = [
     name: "Classic Pizzas",
     description: "Timeless favorites for every pizza lover.",
     icon: Pizza,
-    color: "bg-red-50 text-red-600",
+    color: "bg-tomato-soft text-tomato",
   },
   {
     name: "Vegetarian Pizzas",
@@ -45,25 +45,25 @@ const categories = [
     name: "Meat Lovers",
     description: "Loaded with rich, savory toppings.",
     icon: Beef,
-    color: "bg-orange-50 text-orange-700",
+    color: "bg-burnt-soft text-burnt-dark",
   },
   {
     name: "Specialty / Gourmet Pizzas",
     description: "Discover creative combinations.",
     icon: ChefHat,
-    color: "bg-purple-50 text-purple-700",
+    color: "bg-saffron-soft text-saffron-dark",
   },
   {
     name: "Sides & Appetizers",
     description: "Perfect companions for your pizza.",
     icon: Utensils,
-    color: "bg-amber-50 text-amber-700",
+    color: "bg-saffron-soft text-saffron-dark",
   },
   {
     name: "Beverages & Desserts",
     description: "Complete your meal with a treat.",
     icon: Coffee,
-    color: "bg-blue-50 text-blue-700",
+    color: "bg-burnt-soft text-cocoa",
   },
 ];
 
@@ -112,16 +112,17 @@ const steps = [
 function SectionHeading({ eyebrow, title, description, centered = true }) {
   return (
     <div className={`mb-10 ${centered ? "mx-auto text-center" : ""} max-w-2xl`}>
-      <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-600">
+      <span className={`mb-4 block h-[3px] w-12 bg-saffron ${centered ? "mx-auto" : ""}`} />
+      <p className="text-sm font-bold uppercase tracking-[0.2em] text-burnt-dark">
         {eyebrow}
       </p>
 
-      <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-gray-900 sm:text-4xl">
+      <h2 className="mt-3 text-3xl font-bold tracking-tight text-espresso sm:text-[2.6rem] sm:leading-[1.15]">
         {title}
       </h2>
 
       {description && (
-        <p className="mt-4 text-base leading-7 text-gray-600">
+        <p className="mt-4 text-base leading-7 text-cocoa">
           {description}
         </p>
       )}
@@ -185,7 +186,7 @@ function FeaturedMenuSection() {
   }, [retry]);
 
   return (
-    <section id="featured" className="bg-[#fffaf4] py-20">
+    <section id="featured" className="bg-cream py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <SectionHeading
@@ -197,7 +198,7 @@ function FeaturedMenuSection() {
 
           <Link
             href="/menu"
-            className="mb-10 inline-flex items-center gap-2 self-start font-semibold text-red-600 transition hover:gap-3 sm:self-auto"
+            className="mb-10 inline-flex items-center gap-2 self-start font-semibold text-tomato transition hover:gap-3 sm:self-auto"
           >
             Browse all menu
             <ArrowRight className="h-4 w-4" />
@@ -209,13 +210,13 @@ function FeaturedMenuSection() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="overflow-hidden rounded-2xl border border-orange-100 bg-white"
+                className="overflow-hidden rounded-2xl border border-latte bg-parchment"
               >
-                <div className="h-52 animate-pulse bg-orange-100" />
+                <div className="h-52 animate-pulse bg-latte" />
                 <div className="space-y-3 p-5">
-                  <div className="h-4 w-2/3 animate-pulse rounded bg-orange-100" />
-                  <div className="h-3 w-1/2 animate-pulse rounded bg-orange-100" />
-                  <div className="h-9 animate-pulse rounded bg-orange-100" />
+                  <div className="h-4 w-2/3 animate-pulse rounded bg-latte" />
+                  <div className="h-3 w-1/2 animate-pulse rounded bg-latte" />
+                  <div className="h-9 animate-pulse rounded bg-latte" />
                 </div>
               </div>
             ))}
@@ -223,17 +224,17 @@ function FeaturedMenuSection() {
         )}
 
         {!loading && error && (
-          <div className="rounded-2xl border border-red-100 bg-white px-6 py-12 text-center">
-            <p className="font-semibold text-gray-900">
+          <div className="rounded-2xl border border-tomato-mist bg-parchment px-6 py-12 text-center">
+            <p className="font-semibold text-espresso">
               Could not load featured pizzas.
             </p>
 
-            <p className="mt-2 text-sm text-gray-500">{error}</p>
+            <p className="mt-2 text-sm text-muted">{error}</p>
 
             <button
               type="button"
               onClick={() => setRetry((value) => value + 1)}
-              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-red-600 px-5 py-3 text-sm font-semibold text-white hover:bg-red-700"
+              className="mt-5 inline-flex items-center gap-2 rounded-xl bg-tomato px-5 py-3 text-sm font-semibold text-white hover:bg-tomato-dark"
             >
               <RefreshCw className="h-4 w-4" />
               Try again
@@ -242,21 +243,21 @@ function FeaturedMenuSection() {
         )}
 
         {!loading && !error && items.length === 0 && (
-          <div className="rounded-2xl border border-dashed border-orange-200 bg-white px-6 py-14 text-center">
-            <Pizza className="mx-auto h-12 w-12 text-red-300" />
+          <div className="rounded-2xl border border-dashed border-latte-deep bg-parchment px-6 py-14 text-center">
+            <Pizza className="mx-auto h-12 w-12 text-tomato-light" />
 
-            <h3 className="mt-4 text-xl font-bold text-gray-900">
+            <h3 className="mt-4 text-xl font-bold text-espresso">
               Fresh picks are coming soon!
             </h3>
 
-            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-gray-500">
+            <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-muted">
               There are no approved and active menu items yet. Check back
               after our restaurant partners publish their menus.
             </p>
 
             <Link
               href="/menu"
-              className="mt-5 inline-flex items-center gap-2 font-semibold text-red-600 hover:text-red-700"
+              className="mt-5 inline-flex items-center gap-2 font-semibold text-tomato hover:text-tomato-dark"
             >
               Explore the menu
               <ArrowRight className="h-4 w-4" />
@@ -282,9 +283,9 @@ function FeaturedMenuSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
                     transition={{ duration: 0.45, delay: index * 0.06 }}
-                    className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl hover:shadow-orange-100/70"
+                    className="group overflow-hidden rounded-xl border border-latte bg-parchment shadow-sm transition hover:-translate-y-1 hover:border-tomato-line hover:shadow-xl hover:shadow-tomato-mist/60"
                   >
-                    <div className="relative h-56 overflow-hidden bg-orange-50">
+                    <div className="relative aspect-[4/3] overflow-hidden bg-burnt-soft">
                       <img
                         src={imageUrl}
                         alt={item.itemName || "Pizza"}
@@ -297,33 +298,33 @@ function FeaturedMenuSection() {
                       />
 
                       {item.vendor?.subscriptionPlan === "premium" && (
-                        <span className="absolute left-4 top-4 rounded-full bg-amber-400 px-3 py-1 text-xs font-bold text-amber-950 shadow-sm">
+                        <span className="absolute left-4 top-4 rounded-full bg-saffron px-3 py-1 text-xs font-bold text-espresso shadow-sm">
                           Premium Vendor
                         </span>
                       )}
 
-                      <span className="absolute bottom-4 right-4 rounded-full bg-white px-3 py-1.5 text-sm font-bold text-red-600 shadow">
+                      <span className="absolute bottom-4 right-4 rounded-md bg-espresso px-3 py-1.5 text-sm font-bold text-cream shadow">
                         {formatPrice(item.price)}
                       </span>
                     </div>
 
                     <div className="p-5">
-                      <p className="text-xs font-bold uppercase tracking-wide text-red-600">
+                      <p className="text-xs font-bold uppercase tracking-wide text-tomato">
                         {item.category || "Pizza"}
                       </p>
 
-                      <h3 className="mt-2 line-clamp-1 text-xl font-bold text-gray-900">
+                      <h3 className="mt-2 line-clamp-1 text-xl font-bold text-espresso">
                         {item.itemName || "Delicious Pizza"}
                       </h3>
 
-                      <div className="mt-3 space-y-2 text-sm text-gray-500">
+                      <div className="mt-3 space-y-2 text-sm text-muted">
                         <p className="flex items-center gap-2">
-                          <Store className="h-4 w-4 shrink-0 text-orange-500" />
+                          <Store className="h-4 w-4 shrink-0 text-burnt" />
                           <span className="truncate">{vendorName}</span>
                         </p>
 
                         <p className="flex items-center gap-2">
-                          <MapPin className="h-4 w-4 shrink-0 text-orange-500" />
+                          <MapPin className="h-4 w-4 shrink-0 text-burnt" />
                           <span className="truncate">
                             {item.location || "Location not provided"}
                           </span>
@@ -332,7 +333,7 @@ function FeaturedMenuSection() {
 
                       <Link
                         href={`/menu/${item._id || item.id}`}
-                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-red-200 px-4 py-3 text-sm font-bold text-red-600 transition hover:border-red-600 hover:bg-red-600 hover:text-white"
+                        className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-tomato-line px-4 py-3 text-sm font-bold text-tomato transition hover:border-tomato hover:bg-tomato hover:text-white"
                       >
                         View Details
                         <ArrowRight className="h-4 w-4" />
@@ -344,7 +345,7 @@ function FeaturedMenuSection() {
             </div>
 
             {items.length < 6 && (
-              <p className="mt-6 text-center text-sm text-gray-500">
+              <p className="mt-6 text-center text-sm text-muted">
                 More featured items will appear as restaurants publish
                 additional approved menu items.
               </p>
@@ -358,11 +359,11 @@ function FeaturedMenuSection() {
 
 export default function HomePage() {
   return (
-    <main className="overflow-hidden bg-white text-gray-900">
+    <main className="overflow-hidden bg-cream text-espresso">
       {/* HERO BANNER */}
-      <section className="relative bg-[#fff6ec]">
-        <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-orange-200/40 blur-3xl" />
-        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-red-100/70 blur-3xl" />
+      <section className="relative border-b border-latte bg-cream">
+        <div className="pointer-events-none absolute -left-32 top-0 h-80 w-80 rounded-full bg-saffron/25 blur-3xl" />
+        <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-tomato-mist/60 blur-3xl" />
 
         <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
           <motion.div
@@ -371,20 +372,20 @@ export default function HomePage() {
             transition={{ duration: 0.65 }}
             className="text-center lg:text-left"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-red-100 bg-white px-4 py-2 text-xs font-bold uppercase tracking-wider text-red-600 shadow-sm">
-              <Flame className="h-4 w-4" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-saffron-line bg-parchment px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-tomato-dark shadow-sm">
+              <Flame className="h-4 w-4 text-burnt" />
               Find your next favorite slice
             </span>
 
-            <h1 className="mt-6 text-4xl font-black leading-[1.12] tracking-tight text-gray-950 sm:text-5xl lg:text-6xl">
+            <h1 className="mt-6 text-5xl font-bold leading-[1.05] tracking-tight text-espresso sm:text-6xl lg:text-7xl">
               Great Pizza.
               <br />
-              <span className="text-red-600">Local Flavor.</span>
+              <span className="italic text-tomato">Local Flavor.</span>
               <br />
               One Place.
             </h1>
 
-            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-gray-600 sm:text-lg lg:mx-0">
+            <p className="mx-auto mt-6 max-w-xl text-base leading-8 text-cocoa sm:text-lg lg:mx-0">
               Discover delicious pizzas from local restaurants, explore
               different flavors, and place your order with ease.
             </p>
@@ -392,7 +393,7 @@ export default function HomePage() {
             <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row lg:justify-start">
               <Link
                 href="/menu"
-                className="inline-flex items-center justify-center gap-2 rounded-xl bg-red-600 px-7 py-4 font-bold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-tomato px-8 py-4 font-bold text-white shadow-lg shadow-tomato/25 transition hover:bg-tomato-dark"
               >
                 Explore Pizza Menu
                 <ArrowRight className="h-5 w-5" />
@@ -400,13 +401,13 @@ export default function HomePage() {
 
               <Link
                 href="/sign-up"
-                className="inline-flex items-center justify-center rounded-xl border border-orange-200 bg-white px-7 py-4 font-bold text-gray-800 transition hover:border-red-300 hover:text-red-600"
+                className="inline-flex items-center justify-center rounded-full border border-espresso/25 bg-transparent px-8 py-4 font-bold text-espresso transition hover:border-espresso hover:bg-espresso hover:text-cream"
               >
                 Join PizzaHub
               </Link>
             </div>
 
-            <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-gray-600 lg:justify-start">
+            <div className="mt-8 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm font-medium text-cocoa lg:justify-start">
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="h-4 w-4 text-green-600" />
                 Local restaurant choices
@@ -425,27 +426,27 @@ export default function HomePage() {
             transition={{ duration: 0.75, delay: 0.15 }}
             className="relative mx-auto w-full max-w-xl"
           >
-            <div className="absolute -inset-4 rotate-3 rounded-[2rem] bg-gradient-to-br from-orange-200 to-red-100" />
+            <div className="absolute -inset-3 rotate-2 rounded-[1.75rem] bg-saffron sm:-inset-4" />
 
-            <div className="relative overflow-hidden rounded-[2rem] border-8 border-white bg-white shadow-2xl">
+            <div className="relative overflow-hidden rounded-[1.75rem] border border-espresso/10 bg-parchment shadow-2xl">
               <img
                 src={FALLBACK_IMAGE}
                 alt="Freshly prepared pizza with delicious toppings"
-                className="h-[360px] w-full object-cover sm:h-[440px]"
+                className="h-[360px] w-full object-cover sm:h-[460px]"
               />
 
-              <div className="absolute inset-x-4 bottom-4 rounded-2xl border border-white/50 bg-white/95 p-4 shadow-xl backdrop-blur">
+              <div className="absolute inset-x-4 bottom-4 rounded-xl bg-espresso/95 p-4 shadow-xl backdrop-blur">
                 <div className="flex items-center gap-3">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-red-600">
+                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-saffron text-espresso">
                     <Pizza className="h-7 w-7" />
                   </div>
 
                   <div className="min-w-0">
-                    <p className="font-bold text-gray-900">
+                    <p className="font-display text-lg font-bold text-cream">
                       Your next pizza adventure
                     </p>
 
-                    <p className="mt-1 text-xs text-gray-500">
+                    <p className="mt-0.5 text-xs text-cream/70">
                       Explore local menus and find your favorite.
                     </p>
                   </div>
@@ -453,11 +454,11 @@ export default function HomePage() {
               </div>
             </div>
 
-            <div className="absolute -right-3 top-8 hidden rounded-2xl bg-white px-4 py-3 shadow-xl sm:block">
-              <p className="text-xs font-bold uppercase tracking-wide text-red-600">
+            <div className="absolute -right-3 top-8 hidden rounded-lg bg-espresso px-4 py-3 shadow-xl sm:block">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-saffron">
                 Made for pizza lovers
               </p>
-              <p className="mt-1 text-sm font-semibold text-gray-900">
+              <p className="mt-1 font-display text-base font-semibold italic text-cream">
                 Discover more flavors
               </p>
             </div>
@@ -469,7 +470,7 @@ export default function HomePage() {
       <FeaturedMenuSection />
 
       {/* CATEGORIES */}
-      <section id="categories" className="py-20">
+      <section id="categories" className="border-b border-latte bg-parchment py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Find your flavor"
@@ -491,23 +492,23 @@ export default function HomePage() {
                 >
                   <Link
                     href={`/menu?category=${encodeURIComponent(category.name)}`}
-                    className="group flex h-full items-center gap-4 rounded-2xl border border-orange-100 bg-white p-5 transition hover:-translate-y-1 hover:border-red-200 hover:shadow-lg hover:shadow-orange-100/60"
+                    className="group flex h-full items-center gap-4 rounded-lg border border-latte bg-cream p-5 transition hover:-translate-y-1 hover:border-tomato-line hover:shadow-lg hover:shadow-tomato-mist/50"
                   >
-                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl ${category.color}`}>
+                    <span className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-lg ${category.color}`}>
                       <Icon className="h-7 w-7" />
                     </span>
 
                     <span className="min-w-0 flex-1">
-                      <span className="block font-bold text-gray-900 transition group-hover:text-red-600">
+                      <span className="block font-bold text-espresso transition group-hover:text-tomato">
                         {category.name}
                       </span>
 
-                      <span className="mt-1 block text-sm leading-6 text-gray-500">
+                      <span className="mt-1 block text-sm leading-6 text-muted">
                         {category.description}
                       </span>
                     </span>
 
-                    <ArrowRight className="h-5 w-5 shrink-0 text-gray-300 transition group-hover:translate-x-1 group-hover:text-red-600" />
+                    <ArrowRight className="h-5 w-5 shrink-0 text-latte-deep transition group-hover:translate-x-1 group-hover:text-tomato" />
                   </Link>
                 </motion.div>
               );
@@ -517,7 +518,7 @@ export default function HomePage() {
       </section>
 
       {/* WHY CHOOSE PIZZAHUB */}
-      <section className="bg-[#fff6ec] py-20">
+      <section className="bg-cream py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Why PizzaHub?"
@@ -536,17 +537,17 @@ export default function HomePage() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.45, delay: index * 0.08 }}
-                  className="rounded-2xl border border-orange-100 bg-white p-7 shadow-sm"
+                  className="rounded-xl border border-latte border-t-[3px] border-t-saffron bg-parchment p-7 shadow-sm"
                 >
-                  <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-red-50 text-red-600">
+                  <span className="flex h-14 w-14 items-center justify-center rounded-lg bg-espresso text-saffron">
                     <Icon className="h-7 w-7" />
                   </span>
 
-                  <h3 className="mt-6 text-xl font-bold text-gray-900">
+                  <h3 className="mt-6 font-display text-[1.35rem] font-bold text-espresso">
                     {benefit.title}
                   </h3>
 
-                  <p className="mt-3 leading-7 text-gray-600">
+                  <p className="mt-3 leading-7 text-cocoa">
                     {benefit.description}
                   </p>
                 </motion.div>
@@ -573,17 +574,17 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="relative rounded-2xl border border-orange-100 bg-white p-7"
+                className="relative rounded-xl border border-latte bg-parchment p-7"
               >
-                <span className="text-5xl font-black tracking-tight text-orange-100">
+                <span className="font-display text-6xl font-black italic tracking-tight text-saffron">
                   {step.number}
                 </span>
 
-                <h3 className="mt-5 text-xl font-bold text-gray-900">
+                <h3 className="mt-4 font-display text-[1.35rem] font-bold text-espresso">
                   {step.title}
                 </h3>
 
-                <p className="mt-3 leading-7 text-gray-600">
+                <p className="mt-3 leading-7 text-cocoa">
                   {step.description}
                 </p>
               </motion.div>
@@ -594,21 +595,21 @@ export default function HomePage() {
 
       {/* FINAL CTA */}
       <section className="px-4 pb-20 sm:px-6 lg:px-8">
-        <div className="mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-gradient-to-r from-red-700 via-red-600 to-orange-500 px-6 py-14 text-center shadow-xl sm:px-12">
-          <ShoppingBag className="mx-auto h-10 w-10 text-white" />
+        <div className="mx-auto max-w-7xl overflow-hidden rounded-[1.75rem] border-t-[3px] border-saffron bg-espresso px-6 py-14 text-center shadow-xl sm:px-12">
+          <ShoppingBag className="mx-auto h-10 w-10 text-saffron" />
 
-          <h2 className="mt-5 text-3xl font-extrabold text-white sm:text-4xl">
-            Ready for Your Next Favorite Pizza?
+          <h2 className="mt-5 text-3xl font-bold text-cream sm:text-4xl">
+            Ready for Your Next <span className="italic text-saffron">Favorite Pizza?</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl leading-7 text-red-50">
+          <p className="mx-auto mt-4 max-w-2xl leading-7 text-cream/70">
             Explore local restaurants and find the flavors you have been
             craving.
           </p>
 
           <Link
             href="/menu"
-            className="mt-8 inline-flex items-center gap-2 rounded-xl bg-white px-7 py-4 font-bold text-red-700 transition hover:bg-orange-50"
+            className="mt-8 inline-flex items-center gap-2 rounded-full bg-saffron px-8 py-4 font-bold text-espresso transition hover:bg-saffron-mist"
           >
             Browse Pizza Menu
             <ArrowRight className="h-5 w-5" />

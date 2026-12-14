@@ -284,19 +284,30 @@ export default function AddMenuItemPage() {
 
   return (
     <div className="mx-auto max-w-4xl">
-      <Toaster position="top-right" />
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          style: {
+            background: "#29231f",
+            color: "#f6efe3",
+            border: "1px solid #e8b95f",
+            borderRadius: "10px",
+            fontSize: "14px",
+          },
+        }}
+      />
 
       {/* Page Heading */}
       <div className="mb-8">
-        <p className="text-sm font-bold uppercase tracking-wider text-red-600">
+        <p className="text-sm font-bold uppercase tracking-wider text-tomato">
           Vendor Workspace
         </p>
 
-        <h1 className="mt-2 text-3xl font-extrabold text-gray-900">
+        <h1 className="mt-2 text-3xl font-extrabold text-espresso">
           Add Menu Item
         </h1>
 
-        <p className="mt-2 text-sm leading-7 text-gray-500">
+        <p className="mt-2 text-sm leading-7 text-muted">
           Add a delicious item to your restaurant menu.
           Your submission will be reviewed by an admin
           before it appears publicly.
@@ -304,15 +315,15 @@ export default function AddMenuItemPage() {
       </div>
 
       {/* Plan Information */}
-      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-        <Pizza className="mt-0.5 h-5 w-5 shrink-0 text-red-600" />
+      <div className="mb-6 flex items-start gap-3 rounded-2xl border border-latte-deep bg-burnt-soft p-4">
+        <Pizza className="mt-0.5 h-5 w-5 shrink-0 text-tomato" />
 
         <div>
-          <p className="font-bold text-gray-900">
+          <p className="font-bold text-espresso">
             Free and Premium Vendor Plans
           </p>
 
-          <p className="mt-1 text-sm leading-6 text-gray-600">
+          <p className="mt-1 text-sm leading-6 text-cocoa">
             Free vendors can have up to 3 approved active
             menu items. Premium vendors can publish
             unlimited active items.
@@ -323,21 +334,21 @@ export default function AddMenuItemPage() {
       {/* Add Menu Form */}
       <form
         onSubmit={handleSubmit}
-        className="space-y-7 rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-8"
+        className="space-y-7 rounded-2xl border border-latte bg-parchment p-5 shadow-sm sm:p-8"
       >
         {/* Menu Information */}
         <section>
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-tomato-soft text-tomato">
               <Pizza className="h-5 w-5" />
             </span>
 
             <div>
-              <h2 className="font-bold text-gray-900">
+              <h2 className="font-bold text-espresso">
                 Menu Information
               </h2>
 
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted">
                 Provide the basic details of your item.
               </p>
             </div>
@@ -348,7 +359,7 @@ export default function AddMenuItemPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="itemName"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Item Name *
               </label>
@@ -363,7 +374,7 @@ export default function AddMenuItemPage() {
                 maxLength={100}
                 required
                 placeholder="e.g. Classic Margherita Pizza"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-latte px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               />
             </div>
 
@@ -371,7 +382,7 @@ export default function AddMenuItemPage() {
             <div>
               <label
                 htmlFor="category"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Category *
               </label>
@@ -382,7 +393,7 @@ export default function AddMenuItemPage() {
                 value={formData.category}
                 onChange={handleChange}
                 required
-                className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-latte bg-parchment px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               >
                 <option value="">
                   Select a category
@@ -403,7 +414,7 @@ export default function AddMenuItemPage() {
             <div>
               <label
                 htmlFor="price"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Price (BDT) *
               </label>
@@ -418,7 +429,7 @@ export default function AddMenuItemPage() {
                 onChange={handleChange}
                 required
                 placeholder="e.g. 550"
-                className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full rounded-xl border border-latte px-4 py-3 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               />
             </div>
 
@@ -426,13 +437,13 @@ export default function AddMenuItemPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="location"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Restaurant Location *
               </label>
 
               <div className="relative">
-                <MapPin className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-gray-400" />
+                <MapPin className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-light" />
 
                 <input
                   id="location"
@@ -444,7 +455,7 @@ export default function AddMenuItemPage() {
                   maxLength={120}
                   required
                   placeholder="e.g. Dhanmondi, Dhaka"
-                  className="w-full rounded-xl border border-gray-200 py-3 pl-11 pr-4 text-sm text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                  className="w-full rounded-xl border border-latte py-3 pl-11 pr-4 text-sm text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
                 />
               </div>
             </div>
@@ -453,7 +464,7 @@ export default function AddMenuItemPage() {
             <div className="sm:col-span-2">
               <label
                 htmlFor="description"
-                className="mb-2 block text-sm font-semibold text-gray-700"
+                className="mb-2 block text-sm font-semibold text-cocoa"
               >
                 Description *
               </label>
@@ -468,31 +479,31 @@ export default function AddMenuItemPage() {
                 rows={5}
                 required
                 placeholder="Describe the ingredients, taste and special features of your pizza..."
-                className="w-full resize-y rounded-xl border border-gray-200 px-4 py-3 text-sm leading-6 text-gray-900 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-100"
+                className="w-full resize-y rounded-xl border border-latte px-4 py-3 text-sm leading-6 text-espresso outline-none transition focus:border-tomato focus:ring-2 focus:ring-tomato-mist"
               />
 
-              <p className="mt-1 text-right text-xs text-gray-400">
+              <p className="mt-1 text-right text-xs text-muted-light">
                 {formData.description.length}/2000
               </p>
             </div>
           </div>
         </section>
 
-        <div className="border-t border-orange-100" />
+        <div className="border-t border-latte" />
 
         {/* Image Upload */}
         <section>
           <div className="mb-5 flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-tomato-soft text-tomato">
               <ImagePlus className="h-5 w-5" />
             </span>
 
             <div>
-              <h2 className="font-bold text-gray-900">
+              <h2 className="font-bold text-espresso">
                 Menu Images
               </h2>
 
-              <p className="text-xs text-gray-500">
+              <p className="text-xs text-muted">
                 Upload up to 4 images of your menu item.
               </p>
             </div>
@@ -500,21 +511,21 @@ export default function AddMenuItemPage() {
 
           <label
             htmlFor="images"
-            className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-orange-200 bg-[#fffaf4] px-5 py-10 text-center transition hover:border-red-300 hover:bg-red-50/40"
+            className="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-latte-deep bg-cream px-5 py-10 text-center transition hover:border-tomato-light hover:bg-tomato-soft/40"
           >
-            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-white text-red-600 shadow-sm">
+            <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-parchment text-tomato shadow-sm">
               <Upload className="h-7 w-7" />
             </span>
 
-            <span className="mt-4 font-bold text-gray-900">
+            <span className="mt-4 font-bold text-espresso">
               Choose menu images
             </span>
 
-            <span className="mt-2 text-sm text-gray-500">
+            <span className="mt-2 text-sm text-muted">
               JPG, PNG or WEBP · Maximum 3 MB each
             </span>
 
-            <span className="mt-1 text-xs text-gray-400">
+            <span className="mt-1 text-xs text-muted-light">
               {images.length}/{MAX_IMAGES} images selected
             </span>
           </label>
@@ -534,7 +545,7 @@ export default function AddMenuItemPage() {
               {previews.map((preview, index) => (
                 <div
                   key={`${preview}-${index}`}
-                  className="relative overflow-hidden rounded-xl border border-orange-100 bg-orange-50"
+                  className="relative overflow-hidden rounded-xl border border-latte bg-burnt-soft"
                 >
                   <img
                     src={preview}
@@ -546,12 +557,12 @@ export default function AddMenuItemPage() {
                     type="button"
                     onClick={() => removeImage(index)}
                     aria-label={`Remove image ${index + 1}`}
-                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-white text-red-600 shadow transition hover:bg-red-50"
+                    className="absolute right-2 top-2 flex h-8 w-8 items-center justify-center rounded-full bg-parchment text-tomato shadow transition hover:bg-tomato-soft"
                   >
                     <X className="h-4 w-4" />
                   </button>
 
-                  <p className="truncate px-2 py-2 text-xs text-gray-600">
+                  <p className="truncate px-2 py-2 text-xs text-cocoa">
                     {images[index]?.name}
                   </p>
                 </div>
@@ -581,7 +592,7 @@ export default function AddMenuItemPage() {
         <button
           type="submit"
           disabled={loading}
-          className="flex w-full items-center justify-center gap-2 rounded-xl bg-red-600 px-6 py-4 font-bold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+          className="flex w-full items-center justify-center gap-2 rounded-xl bg-tomato px-6 py-4 font-bold text-white shadow-lg shadow-tomato/20 transition hover:bg-tomato-dark disabled:cursor-not-allowed disabled:opacity-60"
         >
           {loading ? (
             <>
